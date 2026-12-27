@@ -141,8 +141,8 @@ See license.README for details.
                                     <a href="./static/hymmnos.ttf" style="text-decoration: none; display: block;">
                                         <img src="./static/hymgrp.gif" style="border-width: 0;" alt="Download the Hymmnos TrueType Font (v1.1)"/>
                                         <span style="color: white; font-weight: bold; margin-top: -10px;">
-                                            <span style="font-size: 9pt;">Download the Hymmnos</span><br/>
-                                            <span style="font-size: 8pt;">TrueType Font (v1.1)</span>
+                                            <span style="font-size: 0.8em;">Download the Hymmnos</span><br/>
+                                            <span style="font-size: 0.7em;">TrueType Font (v1.1)</span>
                                         </span>
                                     </a>
                                 </td>
@@ -155,8 +155,8 @@ See license.README for details.
                                     <a href="./static/ar-ciela_compartment.ttf" style="text-decoration: none; display: block;">
                                         <img src="./static/arcgrp.gif" style="border-width: 0;" alt="Download the Ar ciela TrueType Font (v0.9)"/>
                                         <span style="color: white; font-weight: bold; margin-top: -10px;">
-                                            <span style="font-size: 9pt;">Download the Ar ciela</span><br/>
-                                            <span style="font-size: 8pt;">TrueType Font (v0.9)</span>
+                                            <span style="font-size: 0.8em;">Download the Ar ciela</span><br/>
+                                            <span style="font-size: 0.7em;">TrueType Font (v0.9)</span>
                                         </span>
                                     </a>
                                     <small><a href="./font_ar-ciela.php" style="color: #70FF99;">Usage notes</a></small>
@@ -172,7 +172,7 @@ See license.README for details.
                             </tr>
                             <tr>
                                 <td class="infocell">
-                                    <ul class="basic-inline" style="font-weight: bold; font-size: 7pt; line-height: 3.5mm;">
+                                    <ul class="basic-inline" style="font-weight: bold; font-size: 0.65em; line-height: 3.5mm;">
                                         <li>(2026/12/27) Lexicon, IPA, and community links updates from aquagon</li>
                                         <li>(2021/09/12) Housekeeping</li>
                                         <li>(2016/1/9) Housekeeping</li>
@@ -189,7 +189,7 @@ See license.README for details.
                             </tr>
                             <tr>
                                 <td class="infocell">
-                                    <ul class="basic-inline" style="font-weight: bold; font-size: 8pt; line-height: 3.5mm;">
+                                    <ul class="basic-inline" style="font-weight: bold; font-size: 0.7em; line-height: 3.5mm;">
                                         <li><a href="./introduction.php">Introduction</a></li>
                                         <li><a href="./types.php">Hymmnos Types</a></li>
                                         <li><a href="./dialects.php">Dialects</a></li>
@@ -220,7 +220,7 @@ See license.README for details.
                             </tr>
                             <tr>
                                 <td class="infocell">
-                                    <ul class="basic-inline" style="font-weight: bold; font-size: 8pt; line-height: 3.5mm;">
+                                    <ul class="basic-inline" style="font-weight: bold; font-size: 0.7em; line-height: 3.5mm;">
                                         <li><a href="http://conlang.wikia.com/wiki/Conlang:Hymmnos">Hymmnos, Conlang</a></li>
                                         <li><a href="http://artonelico.isisview.org/">A Reyvateil's Melody</a></li>
                                         <li><a href="http://bitbucket.org/dervish_candela/hymmnodict/wiki/Home">Hymmnodict</a></li>
@@ -234,7 +234,7 @@ See license.README for details.
                             </tr>
                             <tr>
                                 <td class="infocell">
-                                    <ul class="basic-inline" style="font-weight: bold; font-size: 8pt; line-height: 3.5mm;">
+                                    <ul class="basic-inline" style="font-weight: bold; font-size: 0.7em; line-height: 3.5mm;">
                                         <li><a href="http://hymmnoserver.uguu.ca/">uguu.ca</a></li>
                                     </ul>
                                 </td>

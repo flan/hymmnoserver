@@ -39,7 +39,7 @@ See license.README for details.
 				Japanese, and every other living language in the contemporary world.
 			</p>
 			Hymmnos dialects found in the Third Era:
-			<ul class="basic-inline" style="font-size: 9pt;">
+			<ul class="basic-inline" style="font-size: 0.9em;">
 				<li><span style="font-weight: bold;">Central Standard Note</span> (Standard)</li>
 				<li><span style="font-weight: bold;">Cult Ciel Note</span> (Ancient language from before the First Era)</li>
 				<li><span style="font-weight: bold;">Cluster Note</span> (Cluster Area Language)</li>

@@ -117,7 +117,7 @@ See license.README for details.
 					referencing nature of this sentence structure. The upper-case components indicate
 					one of three possible scopes:
 				</p>
-				<ul class="basic-inline" style="font-size: 9pt; margin-top: -10px;">
+				<ul class="basic-inline" style="font-size: 0.9em; margin-top: -10px;">
 					<li>The speaker herself</li>
 					<li>An individual, singled out by context</li>
 					<li>All of the speaker's surroundings</li>

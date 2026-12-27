@@ -30,7 +30,7 @@ See license.README for details.
 				Infel Phira.<br/>
 				Both of these systems are Song Magic Servers and have the same basic fundamental features:
 			</p>
-			<ul class="basic-inline" style="font-weight: bold; font-size: 9pt; margin-top: -10px;">
+			<ul class="basic-inline" style="font-weight: bold; font-size: 0.9em; margin-top: -10px;">
 				<li>An H-wave receptor that can interpret instructions and produce D-waves</li>
 				<li>The ability to support connections from at least one Reyvateil (daughter)</li>
 				<li>Hymmnos-language-processing capabilities</li>

@@ -28,7 +28,7 @@ See license.README for details.
 			<p>
 				There are three forms of Hymmnos:
 			</p>
-			<ul class="basic-inline" style="font-weight: bold; font-size: 9pt;">
+			<ul class="basic-inline" style="font-weight: bold; font-size: 0.9em;">
 				<li>Hymmnos Extract</li>
 				<li>Hymmnos Words</li>
 				<li>Hymmnos Spells</li>

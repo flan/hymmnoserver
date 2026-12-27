@@ -53,7 +53,7 @@ See license.README for details.
 				understand how Hymmnos differs from other languages by looking at an example:
 			</p>
 			<table style="text-align: center;">
-				<tr style="font-size: 12pt;">
+				<tr style="font-size: 1em;">
 					<td class="hymmn1">Was</td>
 					<td class="hymmn1">yea</td>
 					<td class="hymmn1">ra</td>
