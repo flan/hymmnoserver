@@ -564,6 +564,10 @@ _DIALECT = {
 _COLLIDING_EMOTION_VERBS = (
     'd.n.',
 ) #: A collection of all Emotion Verbs that collide with basic words in the sanitization process.
+_PLAIN_WORDS = (
+ 'ki',
+ 'sa',
+) #: Basic words that must never be read as an undecorated Emotion Verb (k.i., s.a.).
 
 class _SyntaxTree(object):
     _children = None
@@ -922,7 +926,7 @@ def _processWord_int(words, target):
 def _renderBranches(tree):
     children_entries = []
     for child in tree.getChildren():
-        if type(child) == _Word: #Leaf.
+        if type(child) is _Word: #Leaf.
             children_entries.append(_renderLeaf(child))
         else:
             children_entries.append(_renderBranches(child))
