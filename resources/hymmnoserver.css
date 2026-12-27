@@ -247,87 +247,90 @@ td.transformation-id{
 }
 
 
-td.word-header{
-	padding: 8px;
+td.word-header,
+td[class^="word-header-"]{
 	color: #001144;
 }
+td.word-header{
+	padding: 8px;
+}
 td.word-header-0{
-	background: #d4d4d4;
+	background: #c8c8c8;
 }
 td.word-header-1{
-	background: #d9eac8;
+	background: #c9dca8;
 }
 td.word-header-2{
-	background: #f3cee0;
+	background: #ecc0d4;
 }
 td.word-header-3{
-	background: #efc8ef;
+	background: #e6c0e6;
 }
 td.word-header-4{
-	background: #cecef3;
+	background: #bcbcec;
 }
 td.word-header-5{
-	background: #c8eac8;
+	background: #b6dcb6;
 }
 td.word-header-6{
-	background: #c8eac8;
+	background: #b6dcb6;
 }
 td.word-header-7{
-	background: #c2ebc2;
+	background: #b0dcb0;
 }
 td.word-header-8{
-	background: #e2c8ef;
+	background: #d4b6e8;
 }
 td.word-header-9{
-	background: #e0e0e0;
+	background: #d4d4d4;
 }
 td.word-header-10{
-	background: #e0e0e0;
+	background: #d4d4d4;
 }
 td.word-header-11{
-	background: #e0e0e0;
+	background: #d4d4d4;
 }
 td.word-header-12{
-	background: #c8eac8;
+	background: #b6dcb6;
 }
 td.word-header-13{
-	background: #c4e6c4;
+	background: #aecfd0;
 }
 td.word-header-14{
-	background: #c8eac8;
+	background: #b6dcb6;
 }
 td.word-header-15{
-	background: #dcc8f3;
+	background: #c6b6e8;
 }
 td.word-header-16{
-	background: #c8eac8;
+	background: #b6dcb6;
 }
 td.word-header-17{
-	background: #e0e0e0;
+	background: #d4d4d4;
 }
 td.word-header-18{
-	background: #e6e6e6;
+	background: #dcdcdc;
 }
 td.word-header-19{
-	background: #e0e0e0;
+	background: #d4d4d4;
 }
 td.word-header-20{
-	background: #e0e0e0;
+	background: #d4d4d4;
 }
 td.word-header-21{
-	background: #e0e0e0;
+	background: #d4d4d4;
 }
 td.word-header-22{
-	background: #e0e0e0;
+	background: #d4d4d4;
 }
 td.word-header-23{
-	background: #e0e0e0;
+	background: #d4d4d4;
 }
 td.word-header-24{
-	background: #e0e0e0;
+	background: #d4d4d4;
 }
 td.word-header-25{
-	background: #e0e0e0;
+	background: #d4d4d4;
 }
 
 td.word-info{
@@ -351,37 +354,37 @@ div.phrase{
 	padding-left: 2px;
 }
 div.phrase-0{/*CP*/
-	background: #d4d4d4;
+	background: #c8c8c8;
 }
 div.phrase-1{/*NP*/
-	background: #d0d0f1;
+	background: #c0c0e8;
 }
 div.phrase-2{/*VP*/
-	background: #efc8ef;
+	background: #e6c0e6;
 }
 div.phrase-3{/*AP*/
-	background: #dbc9ed;
+	background: #cfc0e4;
 }
 div.phrase-4{/*ESP*/
-	background: #c8eac8;
+	background: #b6dcb6;
 }
 div.phrase-5{/*EVP*/
-	background: #dbeacf;
+	background: #d2dca8;
 }
 div.phrase-6{/*PP*/
-	background: #f2d3e4;
+	background: #ecc0d4;
 }
 div.phrase-7{/*MP*/
-	background: #e6e6e6;
+	background: #dcdcdc;
 }
 div.phrase-8{/*SP*/
-	background: #dedef8;
+	background: #c8c8ec;
 }
 div.phrase-9{/*EOP*/
-	background: #d1e0f0;
+	background: #b6cce8;
 }
 div.phrase-10{/*TP*/
-	background: #e6ccf2;
+	background: #d8b6e8;
 }
 
 div.phrase-word{
@@ -391,46 +394,46 @@ div.phrase-word{
 	padding-left: 2px;
 }
 div.phrase-word-1{/*E.V.*/
-	background: #d9eac8;
+	background: #c9dca8;
 }
 div.phrase-word-2{/*v.*/
-	background: #f3cee0;
+	background: #ecc0d4;
 }
 div.phrase-word-3{/*adv.*/
-	background: #efc8ef;
+	background: #e6c0e6;
 }
 div.phrase-word-4{/*n.*/
-	background: #cecef3;
+	background: #bcbcec;
 }
 div.phrase-word-5{/*conj.*/
-	background: #c8eac8;
+	background: #b6dcb6;
 }
 div.phrase-word-6{/*prep.*/
-	background: #c8eac8;
+	background: #b6dcb6;
 }
 div.phrase-word-7{/*E.S. (II)*/
-	background: #c2ebc2;
+	background: #b0dcb0;
 }
 div.phrase-word-8{/*adj.*/
-	background: #e2c8ef;
+	background: #d4b6e8;
 }
 div.phrase-word-12{/*prt.*/
-	background: #c8eac8;
+	background: #b6dcb6;
 }
 div.phrase-word-13{/*E.S. (III)*/
-	background: #c4e6c4;
+	background: #aecfd0;
 }
 div.phrase-word-14{/*E.S. (I)*/
-	background: #c8eac8;
+	background: #b6dcb6;
 }
 div.phrase-word-15{/*pron.*/
-	background: #dcc8f3;
+	background: #c6b6e8;
 }
 div.phrase-word-16{/*intj.*/
-	background: #d4d4d4;
+	background: #c8c8c8;
 }
 div.phrase-word-18{/*cnstr.*/
-	background: #e6e6e6;
+	background: #dcdcdc;
 }
 
 span.phrase-title{
