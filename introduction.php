@@ -11,8 +11,8 @@ sources and published uniformly under the
 Creative Commons Attribution-Share Alike 3.0 license.
 
 See license.README for details.
- 
-(C) Neil Tallim, 2009
+
+(C) Neil Tallim, 2009-2026
 */?>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -39,7 +39,7 @@ See license.README for details.
 			<div style="padding-left: 10px;">
 				<div class="subsection-title text-title-small">Dynamic waves</div>
 				<p>
-					A dynamic wave is any type of wave that propagates while maintaining its form. 
+					A dynamic wave is any type of wave that propagates while maintaining its form.
 					As sound, the waves that carry Hymmnos Words need to travel to have any
 					effect on the world; just like heat, light, and every other type of waveform,
 					the magic waves of Hymmnos are conducted through matter.
@@ -100,6 +100,6 @@ See license.README for details.
 				varieties may exist.
 			</p>
 		</div>
-		<?php include 'common/footer.xml'; ?> 
+		<?php include 'common/footer.xml'; ?>
 	</body>
 </html>

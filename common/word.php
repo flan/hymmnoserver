@@ -7,17 +7,17 @@ sources and published uniformly under the
 Creative Commons Attribution-Share Alike 3.0 license.
 
 See license.README for details.
- 
-(C) Neil Tallim, 2009
+
+(C) Neil Tallim, 2009-2026
 */?>
 
 <?php
 	include 'common/constants.php';
-	
+
 	function renderWord($word, $class, $meaning, $romaji, $japanese, $kana, $ipa, $dialect, $notes, $links){
 		global $DIALECT;
 		global $SYNTAX_CLASS_FULL;
-		
+
 		$html_word = htmlentities($word, ENT_COMPAT, "UTF-8");
 		echo '<table style="width: 100%; border-width: 0px;">';
 			echo '<tr>';

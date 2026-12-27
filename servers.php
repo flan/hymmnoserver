@@ -11,8 +11,8 @@ sources and published uniformly under the
 Creative Commons Attribution-Share Alike 3.0 license.
 
 See license.README for details.
- 
-(C) Neil Tallim, 2009
+
+(C) Neil Tallim, 2009-2026
 */?>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -30,13 +30,13 @@ See license.README for details.
 				Infel Phira.<br/>
 				Both of these systems are Song Magic Servers and have the same basic fundamental features:
 			</p>
-			<ul class="basic-inline" style="font-weight: bold; font-size: 9pt; margin-top: -10px;">
+			<ul class="basic-inline" style="font-weight: bold; font-size: 0.9em; margin-top: -10px;">
 				<li>An H-wave receptor that can interpret instructions and produce D-waves</li>
 				<li>The ability to support connections from at least one Reyvateil (daughter)</li>
 				<li>Hymmnos-language-processing capabilities</li>
 			</ul>
 			<p>
-				Ar tonelico was constructed during the First Era. 
+				Ar tonelico was constructed during the First Era.
 				Its basic functionality is much like a core that produces magical effects upon
 				receiving a Reyvateil's song.
 				The magical effects are caused by the emission of dynamic D-waves upon receiving
@@ -121,6 +121,6 @@ See license.README for details.
 				accomplished.
 			</p>
 		</div>
-		<?php include 'common/footer.xml'; ?> 
+		<?php include 'common/footer.xml'; ?>
 	</body>
 </html>

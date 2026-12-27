@@ -7,15 +7,17 @@ sources and published uniformly under the
 Creative Commons Attribution-Share Alike 3.0 license.
 
 See license.README for details.
- 
-(C) Neil Tallim, 2009
+
+(C) Neil Tallim, 2009-2026
 */
 
 /*Global styles*/
 body{
-	width: 640px;
+	width: 900px;
+	margin: 0 auto;
 	background: white;
 	font-family: sans-serif;
+	font-size: 1em;
 }
 
 a:link{
@@ -39,12 +41,12 @@ ul.basic-inline{
 }
 
 td.data-cell-blue{
-	font-size: 0.9em;
+	font-size: 1em;
 	color: #001144;
 	background: #ccccff;
 }
 td.data-header-blue{
-	font-size: 0.9em;
+	font-size: 1em;
 	color: #001144;
 	background: #aaaadd;
 	font-weight: bold;
@@ -54,7 +56,7 @@ td.fontcell{
 	background: #001144;
 	color: #FFFFFF;
 	font-weight: bold;
-	font-size: 10pt;
+	font-size: 0.9em;
 }
 td.fontcell:hover{
 	background: #334477;
@@ -63,7 +65,7 @@ td.fontcell:hover{
 div#footer-bar{
 	background: #001144;
 	color: #FFFFFF;
-	font-size: 9pt;
+	font-size: 0.85em;
 	font-weight: bold;
 	border-width: 0px;
 	width: 100%;
@@ -83,7 +85,7 @@ div.footer-copyright{
 
 	color: #002244;
 
-	font-size: 7pt;
+	font-size: 0.75em;
 
 }
 
@@ -106,14 +108,20 @@ table#header{
 	border-color: #000000;
 	border-width: 0px;
 	border-spacing: 0px;
+	width: 100%;
 }
 
+span.banner-frame{
+	display: inline-block;
+	padding: 0 7px 1px 7px;
+	background: linear-gradient(to right, #000000 0px, #223458 7px, #223458 647px, #000000 654px);
+}
 td.header{
 	background: #000000;
 	color: #FFFFFF;
 	text-align: center;
 	font-weight: bold;
-	font-size: 9pt;
+	font-size: 0.85em;
 }
 
 table.header-links{
@@ -125,7 +133,7 @@ td.header-links{
 	background: #BBCCDD;
 	text-align: center;
 	font-weight: bold;
-	font-size: 8pt;
+	font-size: 0.8em;
 }
 td.header-links:hover{
 	background: #CCDDEE;
@@ -134,18 +142,18 @@ td.header-links:hover{
 td.infocell{
 	background: #CCCCFF;
 	color: #002244;
-	font-size: 10pt;
+	font-size: 1em;
 }
 
 td.result-cell{
 	color: #110044;
-	font-size: 0.8em;
+	font-size: 0.9em;
 }
 th.result-header{
 	color: white;
 	background: #110044;
 	font-weight: bold;
-	font-size: 0.9em;
+	font-size: 1em;
 }
 
 td.result-dialect-0{
@@ -206,12 +214,12 @@ div.section-title{
 td.server-header{
 	background: #aaddaa;
 	font-weight: bold;
-	font-size: 0.9em;
+	font-size: 1em;
 	color: #001144;
 }
 td.server-data{
 	background: #ccffcc;
-	font-size: 0.9em;
+	font-size: 1em;
 	color: #001144;
 }
 
@@ -226,13 +234,13 @@ td.titlecell{
 	background: #001144;
 	color: #FFFFFF;
 	font-weight: bold;
-	font-size: 9pt;
+	font-size: 0.85em;
 }
 
 td.transformation{
 	background: #DDDDDD;
 	text-align: left;
-	font-size: 12pt;
+	font-size: 1.1em;
 	padding-left: 5px;
 	padding-top: 5px;
 	padding-right: 2px;
@@ -247,86 +255,90 @@ td.transformation-id{
 }
 
 
+td.word-header,
+td[class^="word-header-"]{
+	color: #001144;
+}
 td.word-header{
 	padding: 8px;
 }
 td.word-header-0{
-	background: black;
+	background: #c8c8c8;
 }
 td.word-header-1{
-	background: #224400;
+	background: #c9dca8;
 }
 td.word-header-2{
-	background: #440022;
+	background: #ecc0d4;
 }
 td.word-header-3{
-	background: #440044;
+	background: #e6c0e6;
 }
 td.word-header-4{
-	background: #000066;
+	background: #bcbcec;
 }
 td.word-header-5{
-	background: #002200;
+	background: #b6dcb6;
 }
 td.word-header-6{
-	background: #002200;
+	background: #b6dcb6;
 }
 td.word-header-7{
-	background: #005500;
+	background: #b0dcb0;
 }
 td.word-header-8{
-	background: #440066;
+	background: #d4b6e8;
 }
 td.word-header-9{
-	background: #444444;
+	background: #d4d4d4;
 }
 td.word-header-10{
-	background: #444444;
+	background: #d4d4d4;
 }
 td.word-header-11{
-	background: #444444;
+	background: #d4d4d4;
 }
 td.word-header-12{
-	background: #002200;
+	background: #b6dcb6;
 }
 td.word-header-13{
-	background: #004400;
+	background: #aecfd0;
 }
 td.word-header-14{
-	background: #006600;
+	background: #b6dcb6;
 }
 td.word-header-15{
-	background: #220066;
+	background: #c6b6e8;
 }
 td.word-header-16{
-	background: #002200;
+	background: #b6dcb6;
 }
 td.word-header-17{
-	background: #444444;
+	background: #d4d4d4;
 }
 td.word-header-18{
-	background: #111111;
+	background: #dcdcdc;
 }
 td.word-header-19{
-	background: #444444;
+	background: #d4d4d4;
 }
 td.word-header-20{
-	background: #444444;
+	background: #d4d4d4;
 }
 td.word-header-21{
-	background: #444444;
+	background: #d4d4d4;
 }
 td.word-header-22{
-	background: #444444;
+	background: #d4d4d4;
 }
 td.word-header-23{
-	background: #444444;
+	background: #d4d4d4;
 }
 td.word-header-24{
-	background: #444444;
+	background: #d4d4d4;
 }
 td.word-header-25{
-	background: #444444;
+	background: #d4d4d4;
 }
 
 td.word-info{
@@ -350,37 +362,37 @@ div.phrase{
 	padding-left: 2px;
 }
 div.phrase-0{/*CP*/
-	background: #000000;
+	background: #c8c8c8;
 }
 div.phrase-1{/*NP*/
-	background: #000030;
+	background: #c0c0e8;
 }
 div.phrase-2{/*VP*/
-	background: #300030;
+	background: #e6c0e6;
 }
 div.phrase-3{/*AP*/
-	background: #100020;
+	background: #cfc0e4;
 }
 div.phrase-4{/*ESP*/
-	background: #003000;
+	background: #b6dcb6;
 }
 div.phrase-5{/*EVP*/
-	background: #102000;
+	background: #d2dca8;
 }
 div.phrase-6{/*PP*/
-	background: #200010;
+	background: #ecc0d4;
 }
 div.phrase-7{/*MP*/
-	background: #101010;
+	background: #dcdcdc;
 }
 div.phrase-8{/*SP*/
-	background: #000020;
+	background: #c8c8ec;
 }
 div.phrase-9{/*EOP*/
-	background: #001020;
+	background: #b6cce8;
 }
 div.phrase-10{/*TP*/
-	background: #200030;
+	background: #d8b6e8;
 }
 
 div.phrase-word{
@@ -390,120 +402,120 @@ div.phrase-word{
 	padding-left: 2px;
 }
 div.phrase-word-1{/*E.V.*/
-	background: #203000;
+	background: #c9dca8;
 }
 div.phrase-word-2{/*v.*/
-	background: #400040;
+	background: #ecc0d4;
 }
 div.phrase-word-3{/*adv.*/
-	background: #300027;
+	background: #e6c0e6;
 }
 div.phrase-word-4{/*n.*/
-	background: #000040;
+	background: #bcbcec;
 }
 div.phrase-word-5{/*conj.*/
-	background: #171717;
+	background: #b6dcb6;
 }
 div.phrase-word-6{/*prep.*/
-	background: #240033;
+	background: #b6dcb6;
 }
 div.phrase-word-7{/*E.S. (II)*/
-	background: #004000;
+	background: #b0dcb0;
 }
 div.phrase-word-8{/*adj.*/
-	background: #270030;
+	background: #d4b6e8;
 }
 div.phrase-word-12{/*prt.*/
-	background: #330024;
+	background: #b6dcb6;
 }
 div.phrase-word-13{/*E.S. (III)*/
-	background: #003700;
+	background: #aecfd0;
 }
 div.phrase-word-14{/*E.S. (I)*/
-	background: #004700;
+	background: #b6dcb6;
 }
 div.phrase-word-15{/*pron.*/
-	background: #000037;
+	background: #c6b6e8;
 }
 div.phrase-word-16{/*intj.*/
-	background: #000000;
+	background: #c8c8c8;
 }
 div.phrase-word-18{/*cnstr.*/
-	background: #202020;
+	background: #dcdcdc;
 }
 
 span.phrase-title{
-	font-size: 0.8em;
-	color: #AAA;
+	font-size: 0.9em;
+	color: #001144;
 }
 div.phrase-content{
 	margin-left: 15px;
-	color: #BBB;
+	color: #001144;
 }
 span.phrase-word-dialect{
 	float: right;
-	font-size: 0.675em;
+	font-size: 0.75em;
 }
 span.phrase-word-class{
 	margin-left: 3px;
-	font-size: 0.8em;
+	font-size: 0.9em;
 }
 div.phrase-word-meaning{
 	margin-left: 15px;
-	font-size: 0.8em;
+	font-size: 0.9em;
 }
 
 /*Generic styles*/
 .text-basic{
 	color: #002244;
-	font-size: 9pt;
+	font-size: 1em;
 }
 .text-basic-bold{
 	color: #002244;
-	font-size: 9pt;
+	font-size: 1em;
 	font-weight: bold;
 }
 .text-huge{
 	color: #002244;
-	font-size: 12pt;
+	font-size: 1.25em;
 }
 .text-large{
 	color: #002244;
-	font-size: 11pt;
+	font-size: 1.1em;
 }
 .text-small{
 	color: #002244;
-	font-size: 8pt;
+	font-size: 0.85em;
 }
 .text-title{
 	color: #002244;
 	font-weight: bold;
-	font-size: 12pt;
+	font-size: 1.25em;
 }
 .text-title-small{
 	color: #002244;
 	font-weight: bold;
-	font-size: 10pt;
+	font-size: 1em;
 }
 
 .word-text-dialect-usage{
-	font-size: 10pt;
+	font-size: 1em;
 }
 .word-text-related-description{
-	font-size: 9pt;
+	font-size: 0.9em;
 }
 .word-text-subtitle{
-	font-size: 14pt;
+	font-size: 1.3em;
 	font-family: serif;
-	color: #FFFFFF;
+	color: #001144;
 }
 .word-text-title{
-	font-size: 34pt;
+	font-size: 2.8em;
 	font-family: hymmnos, sans;
-	color: #FFFFFF;
+	color: #001144;
 }
 .word-text-title-expanded{
-	font-size: 10pt;
-	color: #FFFFFF;
+	font-size: 1.1em;
+	color: #001144;
 	font-weight: bold;
 }

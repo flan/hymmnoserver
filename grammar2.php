@@ -11,8 +11,8 @@ sources and published uniformly under the
 Creative Commons Attribution-Share Alike 3.0 license.
 
 See license.README for details.
- 
-(C) Neil Tallim, 2009
+
+(C) Neil Tallim, 2009-2026
 */?>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -117,7 +117,7 @@ See license.README for details.
 					referencing nature of this sentence structure. The upper-case components indicate
 					one of three possible scopes:
 				</p>
-				<ul class="basic-inline" style="font-size: 9pt; margin-top: -10px;">
+				<ul class="basic-inline" style="font-size: 0.9em; margin-top: -10px;">
 					<li>The speaker herself</li>
 					<li>An individual, singled out by context</li>
 					<li>All of the speaker's surroundings</li>
@@ -132,7 +132,7 @@ See license.README for details.
 					as how sentences are normally terminated with a period in English, but this also has the
 					effect of executing the spoken statement.
 					As an alternative, &quot;!&quot; or &quot;?&quot; may be used to indicate the end of a
-					statement without invoking anything. 
+					statement without invoking anything.
 				</p>
 			</div>
 			<div style="padding-left: 10px;">
@@ -438,7 +438,7 @@ See license.README for details.
 			<p>
 				As sentences become longer, the differences between the New Testament of Pastalie and
 				standard Hymmnos become less pronounced. Indeed, the sentence structures start to
-				appear very much the same: 
+				appear very much the same:
 			</p>
 			<p>
 				<b>[Emotion Verb]-[compound]</b> [VC]<br/>
@@ -635,7 +635,7 @@ See license.README for details.
 					&quot;I will sing my best for you&quot;
 				</p>
 				<p>
-					h<b>YI</b>m<b>O</b>m<b>O</b>r<b>O</b><br/> 
+					h<b>YI</b>m<b>O</b>m<b>O</b>r<b>O</b><br/>
 					&quot;I will sing of how I want you to suffer&quot;
 				</p>
 				<p>
@@ -680,6 +680,6 @@ See license.README for details.
 				</p>
 			</div>
 		</div>
-		<?php include 'common/footer.xml'; ?> 
+		<?php include 'common/footer.xml'; ?>
 	</body>
 </html>

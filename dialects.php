@@ -11,8 +11,8 @@ sources and published uniformly under the
 Creative Commons Attribution-Share Alike 3.0 license.
 
 See license.README for details.
- 
-(C) Neil Tallim, 2009
+
+(C) Neil Tallim, 2009-2026
 */?>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -39,7 +39,7 @@ See license.README for details.
 				Japanese, and every other living language in the contemporary world.
 			</p>
 			Hymmnos dialects found in the Third Era:
-			<ul class="basic-inline" style="font-size: 9pt;">
+			<ul class="basic-inline" style="font-size: 0.9em;">
 				<li><span style="font-weight: bold;">Central Standard Note</span> (Standard)</li>
 				<li><span style="font-weight: bold;">Cult Ciel Note</span> (Ancient language from before the First Era)</li>
 				<li><span style="font-weight: bold;">Cluster Note</span> (Cluster Area Language)</li>
@@ -64,7 +64,7 @@ See license.README for details.
 				The nature of this standardization is such that anything accepted from any dialect becomes part of
 				Central Standard Note, meaning that queries and access requests are expressed in a standardized manner.
 				Because of this evolutionary design, it is not uncommon to find Central Standard Note used in conjunction
-				with other dialects. 
+				with other dialects.
 			</p>
 		</div>
 		<div class="text-basic">
@@ -148,6 +148,6 @@ See license.README for details.
 				<a href="./grammar2.php">its specific grammar</a>, as well.
 			</p>
 		</div>
-		<?php include 'common/footer.xml'; ?> 
+		<?php include 'common/footer.xml'; ?>
 	</body>
 </html>
