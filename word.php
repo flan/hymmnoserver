@@ -53,14 +53,14 @@ See license.README for details.
 			}
 			
 			//Read the requested word from the database.
-			$stmt = $mysql->prepare('SELECT word, meaning, japanese, kana, dialect, romaji, description, class FROM hymmnos WHERE word = ? AND dialect = ? LIMIT 1');
+			$stmt = $mysql->prepare('SELECT word, meaning, japanese, kana, dialect, romaji, ipa, description, class FROM hymmnos WHERE word = ? AND dialect = ? LIMIT 1');
 			$stmt->bind_param('si', $word, $dialect);
 			$stmt->execute();
 			$stmt->store_result();
 			if($stmt->num_rows != 1){
 				die('Unknown word specified');
 			}
-			$stmt->bind_result($word, $meaning, $japanese, $kana, $dialect, $romaji, $notes, $class);
+			$stmt->bind_result($word, $meaning, $japanese, $kana, $dialect, $romaji, $ipa, $notes, $class);
 			$stmt->fetch();
 			$stmt->free_result();
 			$stmt->close();
@@ -83,7 +83,7 @@ See license.README for details.
 			$mysql->close();
 			
 			include 'common/word.php';
-			renderWord($word, $class, $meaning, $romaji, $japanese, $kana, $dialect, $notes, $links);
+			renderWord($word, $class, $meaning, $romaji, $japanese, $kana, $ipa, $dialect, $notes, $links);
 			
 			$footer_word = true;
 			include 'common/footer.xml';

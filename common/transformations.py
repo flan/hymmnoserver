@@ -51,7 +51,7 @@ def applyPersistentEmotionSounds(lines, db_con):
 	es_ii = None
 	es_iii = None
 	es_i_values = lookup.SYNTAX_CLASS_REV['ES(I)']
-	words = lookup.readWord(m.group(1).lower(), None, db_con)
+	words = lookup.readWords((m.group(1).lower(),), db_con).get(m.group(1).lower(), ())
 	for (word, meaning, kana, syntax_class, dialect, decorations, syllables) in words:
 		if syntax_class in es_i_values:
 			 es_i = word
@@ -61,7 +61,7 @@ def applyPersistentEmotionSounds(lines, db_con):
 		unknown.add(es_i)
 		
 	es_ii_values = lookup.SYNTAX_CLASS_REV['ES(II)']
-	words = lookup.readWord(m.group(2).lower(), None, db_con)
+	words = lookup.readWords((m.group(2).lower(),), db_con).get(m.group(2).lower(), ()) #Plain words only: "ki" also matches the Emotion Verb "k.i.".
 	for (word, meaning, kana, syntax_class, dialect, decorations, syllables) in words:
 		if syntax_class in es_ii_values:
 			 es_ii = word
@@ -71,7 +71,7 @@ def applyPersistentEmotionSounds(lines, db_con):
 		unknown.add(es_ii)
 		
 	es_iii_values = lookup.SYNTAX_CLASS_REV['ES(III)']
-	words = lookup.readWord(m.group(3).lower(), None, db_con)
+	words = lookup.readWords((m.group(3).lower(),), db_con).get(m.group(3).lower(), ())
 	for (word, meaning, kana, syntax_class, dialect, decorations, syllables) in words:
 		if syntax_class in es_iii_values:
 			 es_iii = word
