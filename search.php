@@ -59,7 +59,7 @@ See license.README for details.
                 try {
                     require 'database/db.php';
                 } catch (Exception $e) {
-                    die('Failed to connect to database: '.htmlentities($e->getMessage()));
+                    die('Failed to connect to database. Please try again later or let someone know.');
                 }
 
                 if(count($words) > 1){#If more than one token is provided, translate; else, search.
