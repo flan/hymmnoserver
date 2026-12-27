@@ -18,7 +18,7 @@ See license.README for details.
 		global $DIALECT;
 		global $SYNTAX_CLASS_FULL;
 
-		$html_word = htmlentities($word, ENT_COMPAT, "UTF-8");
+		$html_word = htmlentities($word, ENT_QUOTES, "UTF-8");
 		echo '<table style="width: 100%; border-width: 0px;">';
 			echo '<tr>';
 				echo '<td class="word-header word-header-'.$class.'">';
@@ -60,15 +60,15 @@ See license.README for details.
 						$links_rendered = array();
 						for($i = 0; $i < $links_size; $i++){
 							list($link, $link_dialect) = $links[$i];
-							$html_link = htmlentities($link, ENT_COMPAT, "UTF-8");
+							$html_link = htmlentities($link, ENT_QUOTES, "UTF-8");
 							if($search_mode){
 								$links_rendered[] = '<a href="javascript:popUpWord(\''.$html_link.'\', '.$link_dialect.')">'.$html_link.'</a>';
 							}else{
 								$links_rendered[] = '<a href="./word.php?'.
 									htmlentities(http_build_query(array(
-									 'word' => $link,
-									 'dialect' => $link_dialect
-									)), ENT_COMPAT, "UTF-8").
+										 'word' => $link,
+										 'dialect' => $link_dialect
+									)), ENT_QUOTES, "UTF-8").
 									'">'.$html_link.'</a>';
 							}
 						}

@@ -142,7 +142,7 @@ See license.README for details.
                 if(count($results) > 0){//Render results only if there are results.
                     foreach($results as $result){
                         $dialect = $result['dialect'];
-                        $html_word = htmlentities($result['word'], ENT_COMPAT, "UTF-8");
+                        $html_word = htmlentities($result['word'], ENT_QUOTES, "UTF-8");
                         echo '<tr>';
                             echo '<td class="result-cell result-dialect-'.$dialect.'">';
                                 echo '<a href="javascript:popUpWord(\''.$html_word.'\', '.$dialect.')">'.$html_word.'</a>';

@@ -201,7 +201,7 @@ See license.README for details.
         global $SYNTAX_CLASS;
 
         list($l_word, $meaning, $kana, $ipa, $class, $dialect, $decorations, $hits) = $word;
-        $base_word = htmlentities($l_word, ENT_COMPAT, "UTF-8");
+        $base_word = htmlentities($l_word, ENT_QUOTES, "UTF-8");
         if($hits == 0){
             $meaning = '???';
             $kana = '???';
