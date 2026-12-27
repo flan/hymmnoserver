@@ -206,7 +206,7 @@ See license.README for details.
             $meaning = '???';
             $kana = '???';
         }else{
-            $l_word = '<a href="javascript:popUpWord(\''.$base_word.'\', '.$dialect.')" style="color: white;">'.decorateWord($l_word, $class, $decorations, true).'</a>';
+            $l_word = '<a href="javascript:popUpWord(\''.$base_word.'\', '.$dialect.')" style="color: #001144;">'.decorateWord($l_word, $class, $decorations, true).'</a>';
         }
 
         echo '<tr>';

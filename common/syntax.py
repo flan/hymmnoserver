@@ -945,7 +945,7 @@ def _renderLeaf(leaf):
 
     return """<span class="phrase-word-dialect">({base_dialect})</span>
         <div class="phrase-word phrase-word-{word_class}">
-            <a href="javascript:popUpWord('{base_word}', {dialect})" style="color: white;">
+            <a href="javascript:popUpWord('{base_word}', {dialect})" style="color: #001144;">
                 {word}
             </a>
             <span class="phrase-word-class">({syntax_class})</span>

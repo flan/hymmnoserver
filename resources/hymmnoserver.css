@@ -249,84 +249,85 @@ td.transformation-id{
 
 td.word-header{
 	padding: 8px;
+	color: #001144;
 }
 td.word-header-0{
-	background: black;
+	background: #d4d4d4;
 }
 td.word-header-1{
-	background: #224400;
+	background: #d9eac8;
 }
 td.word-header-2{
-	background: #440022;
+	background: #f3cee0;
 }
 td.word-header-3{
-	background: #440044;
+	background: #efc8ef;
 }
 td.word-header-4{
-	background: #000066;
+	background: #cecef3;
 }
 td.word-header-5{
-	background: #002200;
+	background: #c8eac8;
 }
 td.word-header-6{
-	background: #002200;
+	background: #c8eac8;
 }
 td.word-header-7{
-	background: #005500;
+	background: #c2ebc2;
 }
 td.word-header-8{
-	background: #440066;
+	background: #e2c8ef;
 }
 td.word-header-9{
-	background: #444444;
+	background: #e0e0e0;
 }
 td.word-header-10{
-	background: #444444;
+	background: #e0e0e0;
 }
 td.word-header-11{
-	background: #444444;
+	background: #e0e0e0;
 }
 td.word-header-12{
-	background: #002200;
+	background: #c8eac8;
 }
 td.word-header-13{
-	background: #004400;
+	background: #c4e6c4;
 }
 td.word-header-14{
-	background: #006600;
+	background: #c8eac8;
 }
 td.word-header-15{
-	background: #220066;
+	background: #dcc8f3;
 }
 td.word-header-16{
-	background: #002200;
+	background: #c8eac8;
 }
 td.word-header-17{
-	background: #444444;
+	background: #e0e0e0;
 }
 td.word-header-18{
-	background: #111111;
+	background: #e6e6e6;
 }
 td.word-header-19{
-	background: #444444;
+	background: #e0e0e0;
 }
 td.word-header-20{
-	background: #444444;
+	background: #e0e0e0;
 }
 td.word-header-21{
-	background: #444444;
+	background: #e0e0e0;
 }
 td.word-header-22{
-	background: #444444;
+	background: #e0e0e0;
 }
 td.word-header-23{
-	background: #444444;
+	background: #e0e0e0;
 }
 td.word-header-24{
-	background: #444444;
+	background: #e0e0e0;
 }
 td.word-header-25{
-	background: #444444;
+	background: #e0e0e0;
 }
 
 td.word-info{
@@ -350,37 +351,37 @@ div.phrase{
 	padding-left: 2px;
 }
 div.phrase-0{/*CP*/
-	background: #000000;
+	background: #d4d4d4;
 }
 div.phrase-1{/*NP*/
-	background: #000030;
+	background: #d0d0f1;
 }
 div.phrase-2{/*VP*/
-	background: #300030;
+	background: #efc8ef;
 }
 div.phrase-3{/*AP*/
-	background: #100020;
+	background: #dbc9ed;
 }
 div.phrase-4{/*ESP*/
-	background: #003000;
+	background: #c8eac8;
 }
 div.phrase-5{/*EVP*/
-	background: #102000;
+	background: #dbeacf;
 }
 div.phrase-6{/*PP*/
-	background: #200010;
+	background: #f2d3e4;
 }
 div.phrase-7{/*MP*/
-	background: #101010;
+	background: #e6e6e6;
 }
 div.phrase-8{/*SP*/
-	background: #000020;
+	background: #dedef8;
 }
 div.phrase-9{/*EOP*/
-	background: #001020;
+	background: #d1e0f0;
 }
 div.phrase-10{/*TP*/
-	background: #200030;
+	background: #e6ccf2;
 }
 
 div.phrase-word{
@@ -390,55 +391,55 @@ div.phrase-word{
 	padding-left: 2px;
 }
 div.phrase-word-1{/*E.V.*/
-	background: #203000;
+	background: #d9eac8;
 }
 div.phrase-word-2{/*v.*/
-	background: #400040;
+	background: #f3cee0;
 }
 div.phrase-word-3{/*adv.*/
-	background: #300027;
+	background: #efc8ef;
 }
 div.phrase-word-4{/*n.*/
-	background: #000040;
+	background: #cecef3;
 }
 div.phrase-word-5{/*conj.*/
-	background: #171717;
+	background: #c8eac8;
 }
 div.phrase-word-6{/*prep.*/
-	background: #240033;
+	background: #c8eac8;
 }
 div.phrase-word-7{/*E.S. (II)*/
-	background: #004000;
+	background: #c2ebc2;
 }
 div.phrase-word-8{/*adj.*/
-	background: #270030;
+	background: #e2c8ef;
 }
 div.phrase-word-12{/*prt.*/
-	background: #330024;
+	background: #c8eac8;
 }
 div.phrase-word-13{/*E.S. (III)*/
-	background: #003700;
+	background: #c4e6c4;
 }
 div.phrase-word-14{/*E.S. (I)*/
-	background: #004700;
+	background: #c8eac8;
 }
 div.phrase-word-15{/*pron.*/
-	background: #000037;
+	background: #dcc8f3;
 }
 div.phrase-word-16{/*intj.*/
-	background: #000000;
+	background: #d4d4d4;
 }
 div.phrase-word-18{/*cnstr.*/
-	background: #202020;
+	background: #e6e6e6;
 }
 
 span.phrase-title{
 	font-size: 0.8em;
-	color: #AAA;
+	color: #001144;
 }
 div.phrase-content{
 	margin-left: 15px;
-	color: #BBB;
+	color: #001144;
 }
 span.phrase-word-dialect{
 	float: right;
@@ -495,15 +496,15 @@ div.phrase-word-meaning{
 .word-text-subtitle{
 	font-size: 14pt;
 	font-family: serif;
-	color: #FFFFFF;
+	color: #001144;
 }
 .word-text-title{
 	font-size: 34pt;
 	font-family: hymmnos, sans;
-	color: #FFFFFF;
+	color: #001144;
 }
 .word-text-title-expanded{
 	font-size: 10pt;
-	color: #FFFFFF;
+	color: #001144;
 	font-weight: bold;
 }
