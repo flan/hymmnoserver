@@ -1155,7 +1155,7 @@ INSERT INTO hymmnos VALUES('zassyen',1,2,'swim','泳ぐ','ザッシェン','zass
 INSERT INTO hymmnos VALUES('zauve',2,10,'clever, sagacious, cleverness','怜悧な','ザーベ','za-be','/dzaːbe/',NULL,'zau/ve');
 INSERT INTO hymmnos VALUES('zayea',50,20,'last, final, one''s all','最期（の）　渾身の','ザイヤ','zaiya','/dzaija/',NULL,'za/yea');
 INSERT INTO hymmnos VALUES('zayyo',50,4,'(unknown meaning)','?','ザヨ','zayo','/dzajo/','Word class and meaning unknown; entered as a noun.','zay/yo');
-INSERT INTO hymmnos VALUES('zeeth',1,4,'chain','鎖'ジーズ','ji-zu','/dʒiːdz/',NULL,'zeeth');
+INSERT INTO hymmnos VALUES('zeeth',1,4,'chain','鎖','ジーズ','ji-zu','/dʒiːdz/',NULL,'zeeth');
 INSERT INTO hymmnos VALUES('zeez',50,7,'hatred, grudge, resentment','憎悪　憎しみ 恨み','ジーズ','ji-zu','/dziːdz/',NULL,'zeez');
 INSERT INTO hymmnos VALUES('zenva',1,2,'rise above, transcend','飛び越える、超越する','ツェンヴァ','tsuenva','/tseɴba/',NULL,'zen/va');
 INSERT INTO hymmnos VALUES('zess',6,3,'like','〜ように','ゼス','zesu','/dzes/',NULL,'zess');
