@@ -103,14 +103,14 @@ See license.README for details.
 					
 					if($page != '0'){//0 means all non-alpha-started entries.
 						if(is_numeric($page)){//Looking up records by syntax class.
-							$stmt = $mysql->prepare('SELECT word, meaning, kana, dialect, class FROM hymmnos WHERE class IN ('.implode(',', $SYNTAX_CLASS_REV[$page]).') ORDER BY word ASC');
+							$stmt = $mysql->prepare('SELECT word, meaning, kana, ipa, dialect, class FROM hymmnos WHERE class IN ('.implode(',', $SYNTAX_CLASS_REV[$page]).') ORDER BY word ASC');
 						}else{#Looking up records by starting letter.
-							$stmt = $mysql->prepare('SELECT word, meaning, kana, dialect, class FROM hymmnos WHERE word LIKE ? ORDER BY word ASC');
+							$stmt = $mysql->prepare('SELECT word, meaning, kana, ipa, dialect, class FROM hymmnos WHERE word LIKE ? ORDER BY word ASC');
 							$page = $page.'%';
 							$stmt->bind_param('s', $page);
 						}
 					}else{//Get all non-alpha-started entries.
-						$stmt = $mysql->prepare("SELECT word, meaning, kana, dialect, class FROM hymmnos WHERE word RLIKE '^[^[:alpha:]].*'");
+						$stmt = $mysql->prepare("SELECT word, meaning, kana, ipa, dialect, class FROM hymmnos WHERE word RLIKE '^[^[:alpha:]].*'");
 					}
 					$stmt->execute();
 					$stmt->store_result();
@@ -134,7 +134,7 @@ See license.README for details.
 			</tr>
 			<?php
 				if($stmt->num_rows > 0){//Render results only if there are results.
-					$stmt->bind_result($word, $meaning, $kana, $dialect, $class);
+					$stmt->bind_result($word, $meaning, $kana, $ipa, $dialect, $class);
 					
 					while($stmt->fetch()){//Render each result in its own row.
 						$html_word = htmlentities($word, ENT_COMPAT, "UTF-8");
@@ -146,7 +146,7 @@ See license.README for details.
 							echo '<td class="result-cell result-dialect-'.$dialect.'">';
 								echo $SYNTAX_CLASS[$class];
 							echo '</td>';
-							echo '<td class="result-cell result-dialect-'.$dialect.'">'.htmlentities($kana, ENT_COMPAT, "UTF-8").'</td>';
+							echo '<td class="result-cell result-dialect-'.$dialect.'">'.htmlentities($kana, ENT_COMPAT, "UTF-8").($ipa ? '<br/>'.htmlentities($ipa, ENT_COMPAT, "UTF-8") : '').'</td>';
 							echo '<td class="result-cell result-dialect-'.$dialect.'">';
 								echo $DIALECT[$dialect];
 							echo '</td>';

@@ -60,21 +60,21 @@ See license.README for details.
 	}
 	
 	#Read a word from the database.
-	#Return format: [word, english, kana, class, dialect, decorations, hits]
+	#Return format: [word, english, kana, class, dialect, decorations, hits, ipa]
 	function queryWord($word){
 		$result = NULL;
 		
 		global $mysql;
-		$stmt = $mysql->prepare('SELECT word, meaning, kana, class, dialect FROM hymmnos WHERE word = ? ORDER BY dialect ASC');
+		$stmt = $mysql->prepare('SELECT word, meaning, kana, class, dialect, ipa FROM hymmnos WHERE word = ? ORDER BY dialect ASC');
 		$stmt->bind_param('s', $word);
 		$stmt->execute();
 		$stmt->store_result();
 		if($stmt->num_rows > 0){
-			$stmt->bind_result($r_word, $meaning, $kana, $class, $dialect);
+			$stmt->bind_result($r_word, $meaning, $kana, $class, $dialect, $ipa);
 			$stmt->fetch();
-			$result = array($r_word, $meaning, $kana, $class, $dialect, NULL, $stmt->num_rows);
+			$result = array($r_word, $meaning, $kana, $class, $dialect, NULL, $stmt->num_rows, $ipa);
 		}else{
-			$result = array($word, NULL, NULL, 0, 0, NULL, 0);
+			$result = array($word, NULL, NULL, 0, 0, NULL, 0, NULL);
 		}
 		$stmt->free_result();
 		$stmt->close();
@@ -83,7 +83,7 @@ See license.README for details.
 	}
 	
 	#Determine whether a word is an Emotion Verb; if so, read it from the database.
-	#Return format: [word, english, kana, class, dialect, decorations, hits] | NULL
+	#Return format: [word, english, kana, class, dialect, decorations, hits, ipa] | NULL
 	function processEmotionVerb($word){
 		global $emotion_verbs;
 		
@@ -115,7 +115,7 @@ See license.README for details.
 	}
 	
 	#Determine whether a word is enhanced while reading it from the database.
-	#Return format: [word, english, kana, class, dialect, decorations, hits] | NULL
+	#Return format: [word, english, kana, class, dialect, decorations, hits, ipa] | NULL
 	function processWord($word){
 		global $WORD_STRUCTURE;
 		
@@ -191,7 +191,7 @@ See license.README for details.
 	function renderWord($word){
 		global $SYNTAX_CLASS;
 		
-		list($l_word, $meaning, $kana, $class, $dialect, $decorations, $hits) = $word;
+		list($l_word, $meaning, $kana, $class, $dialect, $decorations, $hits, $ipa) = $word;
 		$base_word = htmlentities($l_word, ENT_COMPAT, "UTF-8");
 		if($hits == 0){
 			$meaning = '???';
@@ -204,7 +204,7 @@ See license.README for details.
 			echo '<td class="word-header-'.$class.'" style="width: 17%;">'.$l_word.'</td>';
 			echo '<td class="word-header-'.$class.'" style="width: 14%;">'.$SYNTAX_CLASS[$class].'</td>';
 			echo '<td class="word-header-'.$class.'" style="width: 50%;">'.htmlentities($meaning, ENT_COMPAT, "UTF-8").'</td>';
-			echo '<td class="word-header-'.$class.'" style="width: 19%;">'.htmlentities($kana, ENT_COMPAT, "UTF-8").'</td>';
+			echo '<td class="word-header-'.$class.'" style="width: 19%;">'.htmlentities($kana, ENT_COMPAT, "UTF-8").($ipa ? '<br/>'.htmlentities($ipa, ENT_COMPAT, "UTF-8") : '').'</td>';
 		echo '</tr>';
 		
 		return $hits > 1;
