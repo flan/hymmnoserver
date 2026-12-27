@@ -25,7 +25,7 @@ See license.README for details.
         <div class="text-basic">
             <table style="width: 100%;">
                 <tr>
-                    <td align="left" valign="top" style="width: 71%;">
+                    <td align="left" valign="top" style="width: 79%;">
                         <p>
                             <span class="text-title">Welcome to the Hymmnoserver</span><br/>
                             The world of Ar tonelico, Sol Ciel, is home to a language of song magic, known as &quot;Hymmnos&quot;.
@@ -134,7 +134,7 @@ See license.README for details.
                             </ul>
                         </blockquote>
                     </td>
-                    <td align="right" valign="top" style="width: 29%;">
+                    <td align="right" valign="top" style="width: 21%;">
                         <table style="width: 100%; border-color: #001144; border-width: 1px; border-style: outset;">
                             <tr>
                                 <td class="fontcell" style="text-align: center;">

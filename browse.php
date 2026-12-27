@@ -132,11 +132,11 @@ See license.README for details.
         </div>
         <table style="width: 100%;">
             <tr>
-                <th class="result-header" style="width: 16%;">Hymmnos</th>
-                <th class="result-header" style="width: 24%;">Meaning</th>
-                <th class="result-header" style="width: 12%;">Class</th>
-                <th class="result-header" style="width: 14%;">Kana</th>
-                <th class="result-header" style="width: 34%;">Dialect</th>
+                <th class="result-header" style="width: 14%;">Hymmnos</th>
+                <th class="result-header" style="width: 37%;">Meaning</th>
+                <th class="result-header" style="width: 8%;">Class</th>
+                <th class="result-header" style="width: 11%;">Kana</th>
+                <th class="result-header" style="width: 28%;">Dialect</th>
             </tr>
             <?php
                 if(count($results) > 0){//Render results only if there are results.
