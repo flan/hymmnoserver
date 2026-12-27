@@ -23,9 +23,9 @@ See license.README for details.
     <body>
         <?php include 'common/header.xml'; ?>
         <div class="text-basic">
-            <table>
+            <table style="width: 100%;">
                 <tr>
-                    <td align="left" valign="top" style="width: 450px;">
+                    <td align="left" valign="top" style="width: 71%;">
                         <p>
                             <span class="text-title">Welcome to the Hymmnoserver</span><br/>
                             The world of Ar tonelico, Sol Ciel, is home to a language of song magic, known as &quot;Hymmnos&quot;.
@@ -134,10 +134,10 @@ See license.README for details.
                             </ul>
                         </blockquote>
                     </td>
-                    <td align="right" valign="top" style="width: 184px;">
+                    <td align="right" valign="top" style="width: 29%;">
                         <table style="width: 100%; border-color: #001144; border-width: 1px; border-style: outset;">
                             <tr>
-                                <td class="fontcell" style="text-align: center; width: 184px;">
+                                <td class="fontcell" style="text-align: center;">
                                     <a href="./static/hymmnos.ttf" style="text-decoration: none; display: block;">
                                         <img src="./static/hymgrp.gif" style="border-width: 0;" alt="Download the Hymmnos TrueType Font (v1.1)"/>
                                         <span style="color: white; font-weight: bold; margin-top: -10px;">
@@ -151,7 +151,7 @@ See license.README for details.
                         <br/>
                         <table style="width: 100%; border-color: #001144; border-width: 1px; border-style: outset;">
                             <tr>
-                                <td class="fontcell" style="text-align: center; width: 184px;">
+                                <td class="fontcell" style="text-align: center;">
                                     <a href="./static/ar-ciela_compartment.ttf" style="text-decoration: none; display: block;">
                                         <img src="./static/arcgrp.gif" style="border-width: 0;" alt="Download the Ar ciela TrueType Font (v0.9)"/>
                                         <span style="color: white; font-weight: bold; margin-top: -10px;">
@@ -173,12 +173,12 @@ See license.README for details.
                             <tr>
                                 <td class="infocell">
                                     <ul class="basic-inline" style="font-weight: bold; font-size: 0.65em; line-height: 3.5mm;">
+                                        <li>(2026/12/27) Less-2007 look (while maintaining the retro style)</li>
                                         <li>(2026/12/27) Lexicon, IPA, and community links updates from aquagon</li>
                                         <li>(2021/09/12) Housekeeping</li>
                                         <li>(2016/1/9) Housekeeping</li>
                                         <li>(2010/12/13) Ar ciela (basics)</li>
                                         <li>(2010/10/20) Added Ar ciela font</li>
-                                        <li>(2010/10/20) Housekeeping</li>
                                     </ul>
                                 </td>
                             </tr>

@@ -130,13 +130,13 @@ See license.README for details.
                 (Hymmnos entries will open in a popup window)
             </span>
         </div>
-        <table>
+        <table style="width: 100%;">
             <tr>
-                <th class="result-header" style="width: 100px;">Hymmnos</th>
-                <th class="result-header" style="width: 155px;">Meaning</th>
-                <th class="result-header" style="width: 75px;">Class</th>
-                <th class="result-header" style="width: 90px;">Kana</th>
-                <th class="result-header" style="width: 220px;">Dialect</th>
+                <th class="result-header" style="width: 16%;">Hymmnos</th>
+                <th class="result-header" style="width: 24%;">Meaning</th>
+                <th class="result-header" style="width: 12%;">Class</th>
+                <th class="result-header" style="width: 14%;">Kana</th>
+                <th class="result-header" style="width: 34%;">Dialect</th>
             </tr>
             <?php
                 if(count($results) > 0){//Render results only if there are results.
