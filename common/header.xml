@@ -2,7 +2,7 @@
     <tr>
         <td class="header" align="center" colspan="2">
             <a href="./index.php">
-                <img src="./static/title.jpg" alt="HYMMNOSERVER" style="border-width: 0px;"/>
+                <span class="banner-frame"><img src="./static/title.jpg" alt="HYMMNOSERVER" style="border-width: 0px;"/></span>
             </a>
         </td>
     </tr>

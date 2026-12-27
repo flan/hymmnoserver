@@ -13,9 +13,11 @@ See license.README for details.
 
 /*Global styles*/
 body{
-	width: 640px;
+	width: 900px;
+	margin: 0 auto;
 	background: white;
 	font-family: sans-serif;
+	font-size: 17px;
 }
 
 a:link{
@@ -39,12 +41,12 @@ ul.basic-inline{
 }
 
 td.data-cell-blue{
-	font-size: 0.9em;
+	font-size: 1em;
 	color: #001144;
 	background: #ccccff;
 }
 td.data-header-blue{
-	font-size: 0.9em;
+	font-size: 1em;
 	color: #001144;
 	background: #aaaadd;
 	font-weight: bold;
@@ -54,7 +56,7 @@ td.fontcell{
 	background: #001144;
 	color: #FFFFFF;
 	font-weight: bold;
-	font-size: 10pt;
+	font-size: 11pt;
 }
 td.fontcell:hover{
 	background: #334477;
@@ -63,7 +65,7 @@ td.fontcell:hover{
 div#footer-bar{
 	background: #001144;
 	color: #FFFFFF;
-	font-size: 9pt;
+	font-size: 10pt;
 	font-weight: bold;
 	border-width: 0px;
 	width: 100%;
@@ -83,7 +85,7 @@ div.footer-copyright{
 
 	color: #002244;
 
-	font-size: 7pt;
+	font-size: 8pt;
 
 }
 
@@ -106,14 +108,20 @@ table#header{
 	border-color: #000000;
 	border-width: 0px;
 	border-spacing: 0px;
+	width: 100%;
 }
 
+span.banner-frame{
+	display: inline-block;
+	padding: 0 7px 1px 7px;
+	background: linear-gradient(to right, #000000 0px, #223458 7px, #223458 647px, #000000 654px);
+}
 td.header{
 	background: #000000;
 	color: #FFFFFF;
 	text-align: center;
 	font-weight: bold;
-	font-size: 9pt;
+	font-size: 10pt;
 }
 
 table.header-links{
@@ -125,7 +133,7 @@ td.header-links{
 	background: #BBCCDD;
 	text-align: center;
 	font-weight: bold;
-	font-size: 8pt;
+	font-size: 9pt;
 }
 td.header-links:hover{
 	background: #CCDDEE;
@@ -134,18 +142,18 @@ td.header-links:hover{
 td.infocell{
 	background: #CCCCFF;
 	color: #002244;
-	font-size: 10pt;
+	font-size: 11pt;
 }
 
 td.result-cell{
 	color: #110044;
-	font-size: 0.8em;
+	font-size: 0.9em;
 }
 th.result-header{
 	color: white;
 	background: #110044;
 	font-weight: bold;
-	font-size: 0.9em;
+	font-size: 1em;
 }
 
 td.result-dialect-0{
@@ -206,12 +214,12 @@ div.section-title{
 td.server-header{
 	background: #aaddaa;
 	font-weight: bold;
-	font-size: 0.9em;
+	font-size: 1em;
 	color: #001144;
 }
 td.server-data{
 	background: #ccffcc;
-	font-size: 0.9em;
+	font-size: 1em;
 	color: #001144;
 }
 
@@ -226,13 +234,13 @@ td.titlecell{
 	background: #001144;
 	color: #FFFFFF;
 	font-weight: bold;
-	font-size: 9pt;
+	font-size: 10pt;
 }
 
 td.transformation{
 	background: #DDDDDD;
 	text-align: left;
-	font-size: 12pt;
+	font-size: 13pt;
 	padding-left: 5px;
 	padding-top: 5px;
 	padding-right: 2px;
@@ -437,7 +445,7 @@ div.phrase-word-18{/*cnstr.*/
 }
 
 span.phrase-title{
-	font-size: 0.8em;
+	font-size: 0.9em;
 	color: #001144;
 }
 div.phrase-content{
@@ -446,58 +454,58 @@ div.phrase-content{
 }
 span.phrase-word-dialect{
 	float: right;
-	font-size: 0.675em;
+	font-size: 0.75em;
 }
 span.phrase-word-class{
 	margin-left: 3px;
-	font-size: 0.8em;
+	font-size: 0.9em;
 }
 div.phrase-word-meaning{
 	margin-left: 15px;
-	font-size: 0.8em;
+	font-size: 0.9em;
 }
 
 /*Generic styles*/
 .text-basic{
 	color: #002244;
-	font-size: 9pt;
+	font-size: 10pt;
 }
 .text-basic-bold{
 	color: #002244;
-	font-size: 9pt;
+	font-size: 10pt;
 	font-weight: bold;
 }
 .text-huge{
 	color: #002244;
-	font-size: 12pt;
+	font-size: 13pt;
 }
 .text-large{
 	color: #002244;
-	font-size: 11pt;
+	font-size: 12pt;
 }
 .text-small{
 	color: #002244;
-	font-size: 8pt;
+	font-size: 9pt;
 }
 .text-title{
 	color: #002244;
 	font-weight: bold;
-	font-size: 12pt;
+	font-size: 13pt;
 }
 .text-title-small{
 	color: #002244;
 	font-weight: bold;
-	font-size: 10pt;
+	font-size: 11pt;
 }
 
 .word-text-dialect-usage{
-	font-size: 10pt;
+	font-size: 11pt;
 }
 .word-text-related-description{
-	font-size: 9pt;
+	font-size: 10pt;
 }
 .word-text-subtitle{
-	font-size: 14pt;
+	font-size: 15pt;
 	font-family: serif;
 	color: #001144;
 }
@@ -507,7 +515,7 @@ div.phrase-word-meaning{
 	color: #001144;
 }
 .word-text-title-expanded{
-	font-size: 10pt;
+	font-size: 11pt;
 	color: #001144;
 	font-weight: bold;
 }

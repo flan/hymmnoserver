@@ -27,7 +27,7 @@ See license.README for details.
         <title>Hymmnoserver - Word</title>
         <?php include 'common/resources.xml'; ?>
     </head>
-    <body style="width: 500px;">
+    <body style="width: 580px;">
         <?php
             $word = '';
             if(isset($_REQUEST['word'])){
