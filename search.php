@@ -39,8 +39,8 @@ See license.README for details.
 					echo 'No search terms specified.';
 					exit();
 				}
-				$words = split(
-				 "[\t ,]+",
+				$words = preg_split(
+				 "/[\t ,]+/",
 				 preg_replace(
 				  '/,/', '', preg_replace(
 				   '/\\s+\\.\\s+/', ' ', preg_replace(

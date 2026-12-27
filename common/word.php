@@ -14,7 +14,7 @@ See license.README for details.
 <?php
 	include 'common/constants.php';
 	
-	function renderWord($word, $class, $meaning, $romaji, $japanese, $kana, $dialect, $notes, $links){
+	function renderWord($word, $class, $meaning, $romaji, $japanese, $kana, $ipa, $dialect, $notes, $links){
 		global $DIALECT;
 		global $SYNTAX_CLASS_FULL;
 		
@@ -31,7 +31,7 @@ See license.README for details.
 				echo '<td class="word-header word-header-'.$class.'">';
 					echo '<span class="word-text-title-expanded">'.htmlentities($meaning, ENT_COMPAT, "UTF-8").' ['.htmlentities($romaji, ENT_COMPAT, "UTF-8").']';
 						echo '<br/>';
-					echo htmlentities($japanese, ENT_COMPAT, "UTF-8").' ['.htmlentities($kana, ENT_COMPAT, "UTF-8").']</span>';
+					echo htmlentities($japanese, ENT_COMPAT, "UTF-8").' ['.htmlentities($kana, ENT_COMPAT, "UTF-8").']'.($ipa ? ' '.htmlentities($ipa, ENT_COMPAT, "UTF-8") : '').'</span>';
 				echo '</td>';
 			echo '</tr>';
 		echo '</table>';

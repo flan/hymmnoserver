@@ -23,7 +23,7 @@ See license.README for details.
 			$operator = '=';
 		}
 		
-		$stmt = $mysql->prepare('SELECT word, meaning, japanese, kana, dialect, romaji, description, class FROM hymmnos WHERE '.$qualifier.' '.$operator.' ? ORDER BY dialect ASC');
+		$stmt = $mysql->prepare('SELECT word, meaning, japanese, kana, dialect, romaji, ipa, description, class FROM hymmnos WHERE '.$qualifier.' '.$operator.' ? ORDER BY dialect ASC');
 		$stmt->bind_param('s', $quality);
 		$stmt->execute();
 		$stmt->store_result();
@@ -37,7 +37,7 @@ See license.README for details.
 			echo '<div style="padding-bottom: 10px;">';
 				echo '<span style="color: red; font-weight: bold;">'.$type.' ('.$stmt->num_rows.' record'.$plural.')</span>';
 				echo '<div style="padding-left: 13px;">';
-					$stmt->bind_result($word, $meaning, $japanese, $kana, $dialect, $romaji, $notes, $class);
+					$stmt->bind_result($word, $meaning, $japanese, $kana, $dialect, $romaji, $ipa, $notes, $class);
 					
 					include_once 'common/word.php';
 					while($stmt->fetch()){#Display every result.
@@ -56,7 +56,7 @@ See license.README for details.
 						$stmt2->free_result();
 						$stmt2->close();
 						
-						renderWord($word, $class, $meaning, $romaji, $japanese, $kana, $dialect, $notes, $links);
+						renderWord($word, $class, $meaning, $romaji, $japanese, $kana, $ipa, $dialect, $notes, $links);
 					}
 				echo '</div>';
 			echo '</div>';

@@ -50,9 +50,11 @@ See license.README for details.
 	
 	#Read a word from the database; Emotion Verbs and Emotion Vowel-prefixed words are detected.
 	function readWord($word){
-		$emotion_verb = processEmotionVerb($word);
-		if(!is_null($emotion_verb)){
-			return $emotion_verb;
+		if(!in_array($word, array('ki', 'sa'), true)){#Basic words, not undecorated Emotion Verbs (k.i., s.a.).
+			$emotion_verb = processEmotionVerb($word);
+			if(!is_null($emotion_verb)){
+				return $emotion_verb;
+			}
 		}
 		return processWord($word);
 	}
@@ -141,7 +143,7 @@ See license.README for details.
 		
 		if($class == 1){#Emotion Verb
 			$result = '';
-			$chunks = split('\.', $word);
+			$chunks = explode('.', $word);
 			$i = 0;
 			foreach(array_slice($decorations, 0, -1) as $vowel){
 				$result = $result.htmlspecialchars($chunks[$i]);
