@@ -11,8 +11,8 @@ sources and published uniformly under the
 Creative Commons Attribution-Share Alike 3.0 license.
 
 See license.README for details.
- 
-(C) Neil Tallim, 2009
+
+(C) Neil Tallim, 2009-2026
 */?>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -36,7 +36,7 @@ See license.README for details.
 				<li>Hymmnos-language-processing capabilities</li>
 			</ul>
 			<p>
-				Ar tonelico was constructed during the First Era. 
+				Ar tonelico was constructed during the First Era.
 				Its basic functionality is much like a core that produces magical effects upon
 				receiving a Reyvateil's song.
 				The magical effects are caused by the emission of dynamic D-waves upon receiving
@@ -121,6 +121,6 @@ See license.README for details.
 				accomplished.
 			</p>
 		</div>
-		<?php include 'common/footer.xml'; ?> 
+		<?php include 'common/footer.xml'; ?>
 	</body>
 </html>

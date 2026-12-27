@@ -6,19 +6,19 @@ Purpose
 =======
  Provides library routines for Binasphere codec logic, and support for the
  Persistant Emotion Sounds definition syntax.
- 
+
 Legal
 =====
  All code, unless otherwise indicated, is original, and subject to the terms of
  the GNU GPLv3 or, at your option, any later version of the GPL.
- 
+
  All content is derived from public domain, promotional, or otherwise-compatible
  sources and published uniformly under the
  Creative Commons Attribution-Share Alike 3.0 license.
- 
+
  See license.README for details.
- 
- (C) Neil Tallim, 2009-2021
+
+ (C) Neil Tallim, 2009-2026
 """
 import random
 import re
@@ -40,18 +40,18 @@ def applyPersistentEmotionSounds(lines, db_con):
             raise ContentError("Persistent Emotion Sounds terminator not found")
     elif not m:
         raise ContentError("Persistent Emotion Sounds initiator not found")
-        
+
     lookup.initialiseEmotionVerbRegexps(db_con)
-    
+
     new_lines = []
     processed = []
     unknown_set = set()
-    
+
     es_i = None
     es_ii = None
     es_iii = None
     es_i_values = lookup.SYNTAX_CLASS_REV['ES(I)']
-    words = lookup.readWord(m.group(1).lower(), None, db_con)
+    words = lookup.readWords((m.group(1).lower(),), db_con).get(m.group(1).lower(), ())
     for (word, meaning, kana, syntax_class, dialect, decorations, syllables) in words:
         if syntax_class in es_i_values:
              es_i = word
@@ -59,9 +59,9 @@ def applyPersistentEmotionSounds(lines, db_con):
     if not es_i:
         es_i = m.group(1).title()
         unknown.add(es_i)
-        
+
     es_ii_values = lookup.SYNTAX_CLASS_REV['ES(II)']
-    words = lookup.readWord(m.group(2).lower(), None, db_con)
+    words = lookup.readWords((m.group(2).lower(),), db_con).get(m.group(2).lower(), ()) #Plain words only: "ki" also matches the Emotion Verb "k.i.".
     for (word, meaning, kana, syntax_class, dialect, decorations, syllables) in words:
         if syntax_class in es_ii_values:
              es_ii = word
@@ -69,9 +69,9 @@ def applyPersistentEmotionSounds(lines, db_con):
     if not es_ii:
         es_ii = m.group(2).lower()
         unknown.add(es_ii)
-        
+
     es_iii_values = lookup.SYNTAX_CLASS_REV['ES(III)']
-    words = lookup.readWord(m.group(3).lower(), None, db_con)
+    words = lookup.readWords((m.group(3).lower(),), db_con).get(m.group(3).lower(), ())
     for (word, meaning, kana, syntax_class, dialect, decorations, syllables) in words:
         if syntax_class in es_iii_values:
              es_iii = word
@@ -79,7 +79,7 @@ def applyPersistentEmotionSounds(lines, db_con):
     if not es_iii:
         es_iii = m.group(3).title()
         unknown.add(es_iii)
-        
+
     for line in lines[1:-1]:
         if not _GENERAL_CONTENT_REGEXP.match(line):
             raise ContentError("Non-Hymmnos content provided")
@@ -87,7 +87,7 @@ def applyPersistentEmotionSounds(lines, db_con):
         new_lines.append(line)
         processed.append(processed_lines)
         unknown_set.update(unknown)
-        
+
     return (
         ["{es_i} {es_ii} {es_iii} 0x vvi.".format(
             es_i=es_i,
@@ -97,31 +97,31 @@ def applyPersistentEmotionSounds(lines, db_con):
         processed,
         sorted(unknown_set),
     )
-    
+
 def decodeBinasphere(line, db_con):
     match = _BINASPHERE_REGEXP.match(line)
     if not match:
         raise FormatError("Non-Binasphere input provided")
     if not _BINASPHERE_CONTENT_REGEXP.match(match.group(1)):
         raise ContentError("Invalid Binasphere content provided")
-        
+
     tokens = match.group(1).strip().split()
     size = int(match.group(2))
-    
+
     sequence = match.group(3).strip().split()
     if len(sequence) == 1:
         if size > 9:
             raise ContentError("For line-counts greater than 9, sequence entries must be space-delimited")
         sequence = sequence[0]
     sequence = [int(i) for i in sequence]
-    
+
     lookup.initialiseEmotionVerbRegexps(db_con)
-    
+
     return _divideAndCapitalise(_reconstructBinasphere(tokens, sequence, size), db_con)
-    
+
 def encodeBinasphere(lines, db_con):
     lookup.initialiseEmotionVerbRegexps(db_con)
-    
+
     new_lines = []
     syllable_lines = []
     unknown_set = set()
@@ -133,13 +133,13 @@ def encodeBinasphere(lines, db_con):
         syllable_lines.append(syllable_line)
         unknown_set.update(unknown)
     return (_multiplexBinasphere(syllable_lines, ''.join(lines).lower()), new_lines, sorted(unknown))
-    
+
 def _applyPersistentEmotionSounds(es_i, es_ii, es_iii, words, db_con):
     lines = []
     buffer = []
     line = []
     unknown = set()
-    
+
     es_i_values = lookup.SYNTAX_CLASS_REV['ES(I)']
     plain_words = lookup.readWords(tuple(set(words)), db_con)
     for word in words:
@@ -158,13 +158,13 @@ def _applyPersistentEmotionSounds(es_i, es_ii, es_iii, words, db_con):
             line.append(word)
             unknown.add(word)
     return (' '.join(line), lines + [' '.join(buffer)], unknown)
-    
+
 def _dissectSyllables(words, db_con):
     lines = []
     buffer = []
     line_syllables = []
     unknown = set()
-    
+
     es_i_values = lookup.SYNTAX_CLASS_REV['ES(I)']
     plain_words = lookup.readWords(tuple(set(words)), db_con)
     for word in words:
@@ -180,7 +180,7 @@ def _dissectSyllables(words, db_con):
             line_syllables.append(word.upper())
             unknown.add(word)
     return (lines + [' '.join(buffer)], line_syllables, unknown)
-    
+
 def _divideAndCapitalise(words, db_con):
     lines = []
     unknown_set = set()
@@ -189,12 +189,12 @@ def _divideAndCapitalise(words, db_con):
         lines.append(line_list)
         unknown_set.update(unknown)
     return (lines, sorted(unknown))
-    
+
 def _divideAndCapitaliseLine(words, db_con):
     lines = []
     buffer = []
     unknown = set()
-    
+
     es_i_values = lookup.SYNTAX_CLASS_REV['ES(I)']
     plain_words = lookup.readWords(tuple(set(words)), db_con)
     for word in words:
@@ -209,29 +209,29 @@ def _divideAndCapitaliseLine(words, db_con):
             buffer.append(word)
             unknown.add(word)
     return (lines + [' '.join(buffer)], unknown)
-    
+
 def _multiplexBinasphere(lines, hashable):
     output_sequence = []
-    
+
     syllable_count = [len(syllables) for syllables in lines]
     greatest_factor = None
     for i in range(min(syllable_count), 0, -1):
         if not [None for s_c in syllable_count if s_c % i]:
             greatest_factor = i
             break
-            
+
     pool = []
     for (i, n) in enumerate([s_c / greatest_factor for s_c in syllable_count]):
         pool += [i] * n
     random.Random(hashable).shuffle(pool)
-    
+
     while True:
         for i in pool:
             output_sequence.append(lines[i].pop(0))
         if not [None for l in lines if l]:
             break
     pool = map(str, pool)
-    
+
     sequence = None
     if len(lines) > 10:
         sequence = ' '.join(pool)
@@ -242,7 +242,7 @@ def _multiplexBinasphere(lines, hashable):
         count=len(lines),
         sequence=sequence,
     )
-    
+
 def _readWord(word, words, db_con):
     (word, meaning, kana, syntax_class, dialect, decorations, syllables) = lookup.readWord(word, words, db_con)[0]
     if syntax_class > 0:
@@ -257,11 +257,11 @@ def _readWord(word, words, db_con):
                 reason=''.join(reason),
             ))
     return (word, syntax_class, dialect, syllables)
-    
+
 def _reconstructBinasphere(tokens, sequence, size):
     buffers = [[] for i in range(size)]
     words = tuple([[] for i in range(size)])
-    
+
     while True:
         for i in sequence:
             if not tokens:
@@ -272,48 +272,48 @@ def _reconstructBinasphere(tokens, sequence, size):
             else:
                 words[i].append(''.join(buffers[i] + [fragment]))
                 buffers[i] = []
-                
+
         if not tokens:
             break
-            
+
     for (i, buffer) in enumerate(buffers):
         if buffer:
             raise ContentError("String {string} contains an unterminated word (fragment: '{fragment}')".format(
                 string=i,
                 fragment=''.join(buffer),
             ))
-            
+
     return words
-    
-    
+
+
 class Error(Exception):
     """
     This class serves as the base from which all exceptions native to this
     module are derived.
     """
     description = None #: A description of the error.
-    
+
     def __str__(self):
         """
         This function returns a description of this Error.
-        
+
         @rtype: str
-        @return: The description of this error. 
+        @return: The description of this error.
         """
         return str(self.description)
-        
+
     def __init__(self, description):
         """
         This function is invoked when creating a new Error object.
-        
+
         @type description: basestring
         @param description: A description of the problem that this object
             represents.
-        
+
         @return: Nothing.
         """
         self.description = str(description)
-        
+
 class ContentError(Error):
     """
     This class represents problems that might occur because of invalid data.
@@ -321,15 +321,15 @@ class ContentError(Error):
     def __init__(self, description):
         """
         This function is invoked when creating a new ContentError object.
-        
+
         @type description: basestring
         @param description: A description of the problem that this object
             represents.
-        
+
         @return: Nothing.
         """
         self.description = str(description)
-        
+
 class FormatError(Error):
     """
     This class represents problems that might occur because of ill-formed data.
@@ -337,12 +337,11 @@ class FormatError(Error):
     def __init__(self, description):
         """
         This function is invoked when creating a new FormatError object.
-        
+
         @type description: basestring
         @param description: A description of the problem that this object
             represents.
-        
+
         @return: Nothing.
         """
         self.description = str(description)
-        

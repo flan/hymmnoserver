@@ -7,8 +7,8 @@ sources and published uniformly under the
 Creative Commons Attribution-Share Alike 3.0 license.
 
 See license.README for details.
- 
-(C) Neil Tallim, 2009-2021
+
+(C) Neil Tallim, 2009-2026
 */?>
 
 <?php
@@ -16,17 +16,17 @@ See license.README for details.
         global $db;
         global $DIALECT;
         global $SYNTAX_CLASS_FULL;
-        
+
         $search_mode = true; #Used to make related words open in new windows.
         $operator = 'LIKE';
         if($exact){
             $operator = '=';
         }
-        
-        $stmt = $db->prepare('SELECT word, meaning, japanese, kana, dialect, romaji, description, class FROM hymmnos WHERE '.$qualifier.' '.$operator.' :value ORDER BY dialect ASC');
+
+        $stmt = $db->prepare('SELECT word, meaning, japanese, kana, dialect, romaji, ipa, description AS notes, class FROM hymmnos WHERE '.$qualifier.' '.$operator.' :value ORDER BY dialect ASC');
         $stmt->bindValue(':value', $quality, SQLITE3_TEXT);
         $stmt_result = $stmt->execute();
-        
+
         $results = array();
         while(true){
             $stmt_result_row = $stmt_result->fetchArray(SQLITE3_ASSOC);
@@ -36,7 +36,7 @@ See license.README for details.
             $results[] = $stmt_result_row;
         }
         $stmt->close();
-        
+
         if(count($results) > 0){#There are results to display.
             echo '<div style="padding-bottom: 10px;">';
                 echo '<span style="color: red; font-weight: bold;">'.$type.' ('.count($results).' record'.(count($results) != 1 ? 's' : '').')</span>';
@@ -48,19 +48,19 @@ See license.README for details.
                         $stmt->bindValue(':source', $result['word'], SQLITE3_TEXT);
                         $stmt->bindValue(':source_dialect', $result['dialect'], SQLITE3_INTEGER);
                         $stmt_result = $stmt->execute();
-                        
+
                         $links = array();
                         while(true){
                             $stmt_result_row = $stmt_result->fetchArray(SQLITE3_ASSOC);
                             if($stmt_result_row == false){
                                 break;
                             }
-                            
+
                             $links[] = array($stmt_result_row['destination'], $stmt_result_row['destination_dialect']);
                         }
-                        
+
                         $stmt->close();
-                        
+
                         renderWord(
                             $result['word'],
                             $result['class'],
@@ -68,6 +68,7 @@ See license.README for details.
                             $result['romaji'],
                             $result['japanese'],
                             $result['kana'],
+                            $result['ipa'],
                             $result['dialect'],
                             $result['notes'],
                             $links
@@ -75,20 +76,20 @@ See license.README for details.
                     }
                 echo '</div>';
             echo '</div>';
-            
+
             return true;
         }
-        
+
         return false;
     }
-    
+
     $matched = false; #Assume failure by default.
-    
+
     if($_GET['exact'] == 'hymmnos'){#Look for exact Hymmnos matches.
         $matched = renderMatches('word', $words[0], 'Hymmnos matches', true);
     }else{#Render any matches found using any normal method.
         $word = $words[0].'%'; #Match anything starting with the query by default.
-        
+
         $matched = renderMatches('word', $word, 'Hymmnos matches', false) || $matched;
         $matched = renderMatches('meaning', '%'.$word.'%', 'English matches', false) || $matched;
         $matched = renderMatches('romaji', $word, 'Romaji matches', false) || $matched;
@@ -96,7 +97,7 @@ See license.README for details.
             $matched = renderMatches('kana', $word, 'Kana matches', false);
         }
     }
-    
+
     if(!$matched){
         echo '<span style="color: red; font-weight: bold;">No matches found</span>';
     }

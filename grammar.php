@@ -11,8 +11,8 @@ sources and published uniformly under the
 Creative Commons Attribution-Share Alike 3.0 license.
 
 See license.README for details.
- 
-(C) Neil Tallim, 2009
+
+(C) Neil Tallim, 2009-2026
 */?>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -32,7 +32,7 @@ See license.README for details.
 			td.kanji2{
 				background-color: #DDDDFF;
 			}
-			
+
 			td.kana{
 				background-color: #FFCCCC;
 			}
@@ -75,7 +75,7 @@ See license.README for details.
 				</tr>
 			</table>
 			<p>
-				
+
 				This sample sentence means &quot;I am delighted to express myself through song,&quot;
 				conveyed with an expression of genuine joy by the speaker.
 			</p>
@@ -345,7 +345,7 @@ duplicate the effect would be very tedious -->
 				This means that, between the statements &quot;0x vvi.&quot; and &quot;1x AAs ixi.&quot;,
 				every sentence will bear the Emotion Sound &quot;Ma num ra&quot;.
 				0 and 1 are, of course, binary flags; as qualified numbers, &quot;0x&quot; is pronounced as
-				&quot;o ku&quot;, and, likewise, &quot;1x&quot; as &quot;i ku&quot;. 
+				&quot;o ku&quot;, and, likewise, &quot;1x&quot; as &quot;i ku&quot;.
 			</p>
 		</div>
 		<div class="text-basic">
@@ -375,6 +375,6 @@ duplicate the effect would be very tedious -->
 				</p>
 			</div>
 		</div>
-		<?php include 'common/footer.xml'; ?> 
+		<?php include 'common/footer.xml'; ?>
 	</body>
 </html>

@@ -6,19 +6,19 @@ Hymmnoserver script: grammar
 Purpose
 =======
  Provides an interface for processing and displaying user input.
- 
+
 Legal
 =====
  All code, unless otherwise indicated, is original, and subject to the terms of
  the GNU GPLv3 or, at your option, any later version of the GPL.
- 
+
  All content is derived from public domain, promotional, or otherwise-compatible
  sources and published uniformly under the
  Creative Commons Attribution-Share Alike 3.0 license.
- 
+
  See license.README for details.
- 
- (C) Neil Tallim, 2009-2021
+
+ (C) Neil Tallim, 2009-2026
 """
 import cgi
 import html
@@ -33,7 +33,7 @@ from database import db
 def _renderMicroTransformation(component):
     """
     Renders a value-bar in a transformation-list.
-    
+
     @type component: basestring
     @param component: The Hymmnos data to display.
     """
@@ -48,11 +48,11 @@ def _renderMicroTransformation(component):
         link=link,
         line=line,
     ))
-    
+
 def _renderMacroTransformation(phrase, components, unknown):
     """
     Renders the result of a transformation.
-    
+
     @type phrase: basestring
     @param phrase: The Hymmnos phrase processed.
     @type components: sequence
@@ -71,7 +71,7 @@ def _renderMacroTransformation(phrase, components, unknown):
     """.format(
         phrase=phrase,
     ))
-    
+
     for (i, lines) in enumerate(components):
         print("""
             <tr>
@@ -79,7 +79,7 @@ def _renderMacroTransformation(phrase, components, unknown):
         """.format(
             id=i,
         ))
-        
+
         if len(lines) > 1:
             print("""
                 <td style="background: #808080;">
@@ -93,22 +93,22 @@ def _renderMacroTransformation(phrase, components, unknown):
                     id=j,
                 ))
                 _renderMicroTransformation(line)
-                
+
                 print("""
                         </tr>
                 """)
-                
+
             print("""
                     </table>
                 </td>
             """)
         else:
             _renderMicroTransformation(lines[0])
-            
+
         print("""
             </tr>
         """)
-        
+
     if unknown:
         plural = ''
         if len(unknown) > 1:
@@ -126,11 +126,11 @@ def _renderMacroTransformation(phrase, components, unknown):
     print("""
         </table>
     """)
-    
+
 def _renderFailure(message):
     """
     Renders a message indicating that processing failed.
-    
+
     @type message: basestring
     @param message: A description of the error that occurred.
     """
@@ -148,9 +148,9 @@ def _renderFailure(message):
     """.format(
         message=message,
     ))
-    
-    
-    
+
+
+
 form = cgi.FieldStorage()
 
 print("Content-Type: application/xhtml+xml")
@@ -257,12 +257,12 @@ else:
         _renderFailure("an unexpected error occurred: {error}".format(
             error=e,
         ))
-        
+
     try:
         db_con.close()
     except:
         pass
-        
+
 print("""
 <hr/>
 <form method="get" action="./grammar.py">

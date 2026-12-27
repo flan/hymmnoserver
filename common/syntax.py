@@ -5,30 +5,30 @@ Hymmnoserver module: common.syntax
 Purpose
 =======
  Processes Hymmnos, producing syntax trees upon sucess.
- 
+
 Details
 =======
  This module implements a forward-only recursive descent parser.
- 
+
  This means that the first successful match is considered correct; doing this
  was a decision based on the fact that Hymmnos is largely linear in nature, and
  only truly exceptional cases actually need backtracking. For those, it should
  suffice to craft an especially detailed AST and place it before the more
  general entries, thus saving vast amounts of processing power without
  significantly reducing coverage of the language's syntactic structures.
- 
+
 Legal
 =====
  All code, unless otherwise indicated, is original, and subject to the terms of
  the GNU GPLv3 or, at your option, any later version of the GPL.
- 
+
  All content is derived from public domain, promotional, or otherwise-compatible
  sources and published uniformly under the
  Creative Commons Attribution-Share Alike 3.0 license.
- 
+
  See license.README for details.
- 
- (C) Neil Tallim, 2009
+
+ (C) Neil Tallim, 2009-2026
 """
 import html
 import re
@@ -104,7 +104,7 @@ _PASTALIE_AST = (_ALL,
    )
   ),
   (_ALL,
-   (_ONE, 
+   (_ONE,
     (_ALL,
      (_ONE,
       'SevnP',
@@ -122,7 +122,7 @@ _PASTALIE_AST = (_ALL,
   )
  ),
  (_ANY, 'CpP'),
- (_ANY, 'AaP'), 
+ (_ANY, 'AaP'),
  (_ANY, _LEX_INTJ)
 ) #: The AST that describes Pastalie Hymmnos.
 
@@ -568,46 +568,46 @@ _COLLIDING_EMOTION_VERBS = (
 class _SyntaxTree(object):
     _children = None
     _phrase = None
-    
+
     def __init__(self):
         self._phrase = "CP"
         self._children = []
-        
+
     def addChild(self, syntax_tree):
         self._children.append(syntax_tree)
-        
+
     def getChildren(self):
         return tuple(self._children)
-        
+
     def toXML(self):
         document = xml.dom.minidom.getDOMImplementation().createDocument(None, "s", None)
-        
+
         self._xml_attachNodes(document, document.firstChild)
-        
+
         return document.toprettyxml()
-        
+
     def _xml_attachNodes(self, document, parent):
         node = document.createElement(self._phrase.lower())
         parent.appendChild(node)
-        
+
         phrase_node = document.createElement("phrase")
         phrase_node.appendChild(document.createTextNode(_PHRASE_EXPANSION[_PHRASE_REDUCTION[self._phrase]]))
         node.appendChild(phrase_node)
-        
+
         for child in self._children:
             child._xml_attachNodes(document, node)
-            
+
     def countLeaves(self):
         return sum([child.countLeaves() for child in self._children])
-        
+
     def getPhrase(self):
         return self._phrase
-        
+
 class _Phrase(_SyntaxTree):
     def __init__(self, phrase):
         self._phrase = phrase
         self._children = []
-        
+
 class _Word(_SyntaxTree):
     _children = ()
     _word = None
@@ -617,7 +617,7 @@ class _Word(_SyntaxTree):
     _prefix = None
     _suffix = None
     _slots = None
-    
+
     def __init__(self, word, meaning, syntax_class, dialect, prefix, suffix, slots):
         self._word = word
         self._meaning = meaning
@@ -626,61 +626,61 @@ class _Word(_SyntaxTree):
         self._prefix = prefix
         self._suffix = suffix
         self._slots = slots
-        
+
     def getWord(self, xhtml=False):
         return _decorateWord(self._word, self._prefix, self._suffix, self._slots, xhtml)
-        
+
     def getBaseWord(self):
         return self._word
-        
+
     def getMeaning(self, xhtml=False):
         if xhtml:
             return html.escape(self._meaning)
         return self._meaning
-        
+
     def getClass(self):
         return self._class
-        
+
     def getDialect(self):
         return self._dialect
-        
+
     def getPhrase(self):
         return None
-        
+
     def _xml_attachNodes(self, document, parent):
         node = document.createElement("word")
         parent.appendChild(node)
-        
+
         node.setAttribute("dialect", str(self._dialect))
-        
+
         hymmnos_node = document.createElement("hymmnos")
         hymmnos_node.appendChild(document.createTextNode(_decorateWord(self._word, self._prefix, self._suffix, self._slots, False)))
         node.appendChild(hymmnos_node)
-        
+
         class_node = document.createElement("class")
         class_node.appendChild(document.createTextNode(_SYNTAX_CLASS[self._class]))
         node.appendChild(class_node)
-        
+
         meaning_node = document.createElement("meaning")
         meaning_node.appendChild(document.createTextNode(self._meaning))
         node.appendChild(meaning_node)
-        
+
         dialect_node = document.createElement("dialect")
         dialect_node.appendChild(document.createTextNode(_DIALECT[self._dialect % _DIALECT_SHIFT]))
         node.appendChild(dialect_node)
-        
+
     def countLeaves(self):
         return 1
-        
-        
+
+
 def processSyntax(line, db_con):
     lookup.initialiseEmotionVerbRegexps(db_con)
-    
+
     tree = _SyntaxTree()
     (display_string, result) = _processInput(tree, line.split(), db_con)
-    
+
     return (tree, display_string, result)
-    
+
 def renderResult_xhtml(tree, display_string):
     return """
         <table class="result" style="border-collapse: collapse; border: 1px solid black; width: 100%;">
@@ -721,7 +721,7 @@ def renderResult_xhtml(tree, display_string):
         display_string_translate=urllib.parse.urlencode({'word': display_string}),
         display_string_xml=urllib.parse.urlencode({'query': display_string}),
     )
-    
+
 def _decorateWord(word, prefix, suffix, slots, xhtml):
         if not slots is None:
             slots = map(html.escape, slots)
@@ -729,7 +729,7 @@ def _decorateWord(word, prefix, suffix, slots, xhtml):
             slots = ()
         prefix = prefix or ''
         suffix = suffix or ''
-        
+
         if xhtml:
             slots = [''.join(('<span style="color: #FFD700;">', slot, '</span>',)) for slot in slots]
             if prefix:
@@ -737,22 +737,22 @@ def _decorateWord(word, prefix, suffix, slots, xhtml):
             if suffix:
                 suffix = ''.join(('<span style="color: #FF00FF;">', html.escape(suffix), '</span>',))
             word = html.escape(word)
-            
+
         word_fragments = word.split('.')
         word = ''
         for (fragment, slot) in zip(word_fragments[:-1], slots):
             word += fragment + slot
         word = prefix + word + word_fragments[-1] + suffix
-        
+
         if not xhtml:
             word = html.escape(word)
-            
+
         return word
-        
+
 def _digestTokens(tokens, db_con):
     (pastalie, pastalie_prefix_only, words, prefixes, suffixes, slots) = _sanitizePastalie(tokens)
     pastalie_prefix_valid = False #Enforces Pastalie when a Pastalie prefix is present.
-    
+
     word_list = lookup.readWords(words, db_con)
     decorated_words = []
     words_details = []
@@ -771,7 +771,7 @@ def _digestTokens(tokens, db_con):
                 ))
         elif pastalie and p:
             pastalie_prefix_valid = True
-            
+
             pastalie_entry = 0
             for (i, l_e) in enumerate(lexicon_entry):
                 if l_e[4] % _DIALECT_SHIFT == _DLCT_PASTALIE: #Favour Pastalie forms.
@@ -786,11 +786,11 @@ def _digestTokens(tokens, db_con):
                 l_e = lookup.readWords((basic_form,), db_con).get(basic_form)
                 if l_e: #Just in case this fails somehow.
                     lexicon_entry = tuple([l_e[0]] + list(lexicon_entry))
-                    
+
         decorated_words.append(_decorateWord(lexicon_entry[0][0], p, s, l, False))
         words_details.append((lexicon_entry, p, s, l))
     return (words_details, ' '.join(decorated_words), pastalie_prefix_valid or (pastalie and not pastalie_prefix_only))
-    
+
 def _processAST(words, ast, phrase=None):
     #Refuse to process requests that would invariably lead to failure.
     if words:
@@ -821,12 +821,12 @@ def _processAST(words, ast, phrase=None):
                 'zz${}'.format(_DLCT_PASTALIE),
             ): #These are prefixes only.
                 return None
-                
+
     #Process AST normally.
     tuple_rule = ast[0]
     working_words = words[:]
     successes = []
-    
+
     success = False
     for st_a in ast[1:]:
         offset = 0
@@ -853,53 +853,53 @@ def _processAST(words, ast, phrase=None):
                 offset = sum([r.countLeaves() for r in result])
                 successes.append(result)
         success = not result == None
-        
+
         if not success and tuple_rule == _ALL: #Failed.
             return None
         elif success and tuple_rule == _ONE: #End lookup.
             break
         elif offset: #Consume tokens before next cycle.
             working_words = working_words[offset:]
-            
+
     if not success and tuple_rule == _ONE: #Failed to get a single success.
         return None
-        
+
     #Successfully validated tuple. Aggregate results.
     nodes = []
     for success in successes:
         for node in success:
             nodes.append(node)
-            
+
     if phrase and nodes and phrase in _PHRASE_REDUCTION: #Construct a parent for the nodes.
         root = _Phrase(phrase)
         for node in nodes:
             root.addChild(node)
         return [root]
     return nodes
-    
+
 def _processInput(tree, tokens, db_con):
     #Read the definition of every provided word and construct the displayable Hymmnos string.
     (words_details, display_string, pastalie) = _digestTokens(tokens, db_con)
-    
+
     message = result = None
     if not pastalie:
         result = _processAST(words_details, _GENERAL_AST)
     else:
         result = _processAST(words_details, _PASTALIE_AST)
-        
+
     if result:
         for node in result:
             tree.addChild(node)
-            
+
     if not tree.countLeaves() == len(tokens):
-        result = None 
-        
+        result = None
+
     return (display_string, result)
-    
+
 def _processWord_exact(words, target):
     if not words:
         return None
-        
+
     (details, prefix, suffix, slots) = words[0]
     for (word, meaning, kana, syntax_class, dialect, decorations, syllables) in details:
         if "{word}${dialect}".format(
@@ -908,17 +908,17 @@ def _processWord_exact(words, target):
         ) == target:
             return _Word(word, meaning, _SYNTAX_MAPPING[syntax_class][0], dialect, prefix, suffix, slots)
     return None
-    
+
 def _processWord_int(words, target):
     if not words:
         return None
-        
+
     (details, prefix, suffix, slots) = words[0]
     for (word, meaning, kana, syntax_class, dialect, decorations, syllables) in details:
         if target in _SYNTAX_MAPPING[syntax_class]:
             return _Word(word, meaning, target, dialect, prefix, suffix, slots)
     return None
-    
+
 def _renderBranches(tree):
     children_entries = []
     for child in tree.getChildren():
@@ -926,7 +926,7 @@ def _renderBranches(tree):
             children_entries.append(_renderLeaf(child))
         else:
             children_entries.append(_renderBranches(child))
-            
+
     return """
         <div class="phrase phrase-{colour}">
             <span class="phrase-title">{type}</span>
@@ -937,12 +937,12 @@ def _renderBranches(tree):
         type=_PHRASE_EXPANSION[_PHRASE_REDUCTION[tree.getPhrase()]],
         content='\n'.join(children_entries),
     )
-    
+
 def _renderLeaf(leaf):
     base_word = leaf.getBaseWord()
     if base_word.isdigit():
         base_word = '1'
-        
+
     return """<span class="phrase-word-dialect">({base_dialect})</span>
         <div class="phrase-word phrase-word-{word_class}">
             <a href="javascript:popUpWord('{base_word}', {dialect})" style="color: white;">
@@ -960,12 +960,12 @@ def _renderLeaf(leaf):
         syntax_class=_SYNTAX_CLASS_FULL[leaf.getClass()],
         meaning=leaf.getMeaning(True),
     )
-    
+
 def _sanitizePastalie(tokens):
     emotion_verbs = lookup.EMOTION_VERB_REGEXPS
     pastalie = False
     pastalie_prefix_only = True
-    
+
     words = []
     prefixes = []
     suffixes = []
@@ -973,10 +973,10 @@ def _sanitizePastalie(tokens):
     for token in tokens:
         emotion_hit = False
         for (regexp, emotion_verb, dialect) in emotion_verbs:
-            match = regexp.match(token)
+            match = token not in _PLAIN_WORDS and regexp.match(token)
             if match:
                 words.append(emotion_verb)
-                
+
                 prefixes.append(None)
                 suffixes.append(match.groups()[-1])
                 word_slots = []
@@ -986,62 +986,62 @@ def _sanitizePastalie(tokens):
                     else:
                         word_slots.append(hit)
                 slots.append(tuple(word_slots))
-                
+
                 pastalie = True
                 pastalie_prefix_only = False
                 emotion_hit = True
                 break
         if emotion_hit:
             continue
-            
+
         match = lookup.WORD_STRUCTURE_REGEXP.match(token)
         if match and (match.group(1) or match.group(3)):
             words.append(match.group(2))
             prefixes.append(match.group(1))
             suffixes.append(match.group(3))
             slots.append(None)
-            
+
             pastalie = True
             if match.group(3):
                 pastalie_prefix_only = False
             continue
-            
+
         words.append(token)
         prefixes.append(None)
         suffixes.append(None)
         slots.append(None)
-        
+
     return (pastalie, pastalie_prefix_only, words, prefixes, suffixes, slots)
-    
-    
+
+
 class Error(Exception):
     """
     This class serves as the base from which all exceptions native to this
     module are derived.
     """
     description = None #: A description of the error.
-    
+
     def __str__(self):
         """
         This function returns a description of this Error.
-        
+
         @rtype: str
-        @return: The description of this error. 
+        @return: The description of this error.
         """
         return str(self.description)
-        
+
     def __init__(self, description):
         """
         This function is invoked when creating a new Error object.
-        
+
         @type description: basestring
         @param description: A description of the problem that this object
             represents.
-        
+
         @return: Nothing.
         """
         self.description = str(description)
-        
+
 class ContentError(Error):
     """
     This class represents problems that might occur because of invalid data.
@@ -1049,12 +1049,11 @@ class ContentError(Error):
     def __init__(self, description):
         """
         This function is invoked when creating a new ContentError object.
-        
+
         @type description: basestring
         @param description: A description of the problem that this object
             represents.
-        
+
         @return: Nothing.
         """
         self.description = str(description)
-        

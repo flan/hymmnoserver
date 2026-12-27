@@ -17,8 +17,8 @@ sources and published uniformly under the
 Creative Commons Attribution-Share Alike 3.0 license.
 
 See license.README for details.
- 
-(C) Neil Tallim, 2009-2021
+
+(C) Neil Tallim, 2009-2026
 */?>
 
 <?php include 'common/constants.php'; ?>
@@ -55,22 +55,22 @@ See license.README for details.
                         )
                     )
                 );
-                
+
                 try {
                     require 'database/db.php';
                 } catch (Exception $e) {
                     die('Failed to connect to database: '.htmlentities($e->getMessage()));
                 }
-                
+
                 if(count($words) > 1){#If more than one token is provided, translate; else, search.
                     include 'common/translate.php';
                 }else{
                     include 'common/search.php';
                 }
-                
+
                 $db->close();
             ?>
         </div>
-        <?php include 'common/footer.xml'; ?> 
+        <?php include 'common/footer.xml'; ?>
     </body>
 </html>

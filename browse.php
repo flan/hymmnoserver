@@ -17,8 +17,8 @@ sources and published uniformly under the
 Creative Commons Attribution-Share Alike 3.0 license.
 
 See license.README for details.
- 
-(C) Neil Tallim, 2009-2021
+
+(C) Neil Tallim, 2009-2026
 */?>
 
 <?php include 'common/constants.php'; ?>
@@ -54,7 +54,7 @@ See license.README for details.
                         }
                     }
                 }
-                
+
                 #Render the alphabetical bar.
                 $characters = range('a', 'z');
                 $characters[] = '0';
@@ -69,9 +69,9 @@ See license.README for details.
                     $sections[] = $section.'</a>';
                 }
                 echo implode(' / ', $sections);
-                
+
                 echo '<br/>';
-                
+
                 //Render the syntax class bar.
                 $sections = array();
                 $i = 0;
@@ -101,19 +101,19 @@ See license.README for details.
                     } catch (Exception $e) {
                         die('Failed to connect to database: '.htmlentities($e->getMessage()));
                     }
-                    
+
                     if($page != '0'){//0 means all non-alpha-started entries.
                         if(is_numeric($page)){//Looking up records by syntax class.
-                            $stmt = $db->prepare('SELECT word, meaning, kana, dialect, class FROM hymmnos WHERE class IN ('.implode(',', $SYNTAX_CLASS_REV[$page]).') ORDER BY word ASC');
+                            $stmt = $db->prepare('SELECT word, meaning, kana, ipa, dialect, class FROM hymmnos WHERE class IN ('.implode(',', $SYNTAX_CLASS_REV[$page]).') ORDER BY word ASC');
                         }else{#Looking up records by starting letter.
-                            $stmt = $db->prepare('SELECT word, meaning, kana, dialect, class FROM hymmnos WHERE word LIKE :letter ORDER BY word ASC');
+                            $stmt = $db->prepare('SELECT word, meaning, kana, ipa, dialect, class FROM hymmnos WHERE word LIKE :letter ORDER BY word ASC');
                             $stmt->bindValue(':letter', $page.'%', SQLITE3_TEXT);
                         }
                     }else{//Get all non-alpha-started entries.
-                        $stmt = $db->prepare("SELECT word, meaning, kana, dialect, class FROM hymmnos WHERE word RLIKE '^[^[:alpha:]].*'");
+                        $stmt = $db->prepare("SELECT word, meaning, kana, ipa, dialect, class FROM hymmnos WHERE word RLIKE '^[^[:alpha:]].*'");
                     }
                     $stmt_result = $stmt->execute();
-                    
+
                     $results = array();
                     while(true){
                         $stmt_result_row = $stmt_result->fetchArray(SQLITE3_ASSOC);
@@ -124,7 +124,7 @@ See license.README for details.
                     }
                     $stmt->close();
                     $db->close();
-                    
+
                     printf('<b>%d record%s found</b>', count($results), count($results) != 1 ? 's' : '');
                 ?>
                 (Hymmnos entries will open in a popup window)
@@ -151,7 +151,7 @@ See license.README for details.
                             echo '<td class="result-cell result-dialect-'.$dialect.'">';
                                 echo $SYNTAX_CLASS[$result['class']];
                             echo '</td>';
-                            echo '<td class="result-cell result-dialect-'.$dialect.'">'.htmlentities($result['kana'], ENT_COMPAT, "UTF-8").'</td>';
+                            echo '<td class="result-cell result-dialect-'.$dialect.'">'.htmlentities($result['kana'], ENT_COMPAT, "UTF-8").($result['ipa'] ? '<br/>'.htmlentities($result['ipa'], ENT_COMPAT, "UTF-8") : '').'</td>';
                             echo '<td class="result-cell result-dialect-'.$dialect.'">';
                                 echo $DIALECT[$dialect];
                             echo '</td>';
@@ -162,6 +162,6 @@ See license.README for details.
                 }
             ?>
         </table>
-        <?php include 'common/footer.xml'; ?> 
+        <?php include 'common/footer.xml'; ?>
     </body>
 </html>

@@ -11,8 +11,8 @@ sources and published uniformly under the
 Creative Commons Attribution-Share Alike 3.0 license.
 
 See license.README for details.
- 
-(C) Neil Tallim, 2009
+
+(C) Neil Tallim, 2009-2026
 */?>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -292,7 +292,6 @@ See license.README for details.
 				</tr>
 			</table>
 		</div>
-		<?php include 'common/footer.xml'; ?> 
+		<?php include 'common/footer.xml'; ?>
 	</body>
 </html>
-

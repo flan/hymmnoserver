@@ -11,8 +11,8 @@ sources and published uniformly under the
 Creative Commons Attribution-Share Alike 3.0 license.
 
 See license.README for details.
- 
-(C) Neil Tallim, 2009-2021
+
+(C) Neil Tallim, 2009-2026
 */?>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -173,6 +173,7 @@ See license.README for details.
                             <tr>
                                 <td class="infocell">
                                     <ul class="basic-inline" style="font-weight: bold; font-size: 7pt; line-height: 3.5mm;">
+                                        <li>(2026/12/27) Lexicon, IPA, and community links updates from aquagon</li>
                                         <li>(2021/09/12) Housekeeping</li>
                                         <li>(2016/1/9) Housekeeping</li>
                                         <li>(2010/12/13) Ar ciela (basics)</li>
@@ -260,7 +261,6 @@ See license.README for details.
                 <a href="./credits.php">just ask</a> and we'll help you get started.
             </p>
         </div>
-        <?php include 'common/footer.xml'; ?> 
+        <?php include 'common/footer.xml'; ?>
     </body>
 </html>
-

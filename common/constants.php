@@ -7,8 +7,8 @@ sources and published uniformly under the
 Creative Commons Attribution-Share Alike 3.0 license.
 
 See license.README for details.
- 
-(C) Neil Tallim, 2009
+
+(C) Neil Tallim, 2009-2026
 */?>
 
 <?php
@@ -39,7 +39,7 @@ See license.README for details.
         24 => 'n., prep.',
         25 => 'adv., prep.',
     );
-    
+
     $SYNTAX_CLASS_FULL = array(
         1 => 'Emotion Verb',
         2 => 'verb',
@@ -67,7 +67,7 @@ See license.README for details.
         24 => 'noun, preposition',
         25 => 'adverb, preposition',
     );
-    
+
     $SYNTAX_CLASS_REV = array(
         1 => array(14),#ES(I)
         2 => array(7),#ES(II)
@@ -84,7 +84,7 @@ See license.README for details.
         13 => array(12, 17, 22, 23),#prt
         14 => array(2, 9, 11, 22)#v
     );
-    
+
     $DIALECT = array(
         0 => 'Unknown',
         1 => 'Central Standard Note',

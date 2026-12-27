@@ -7,8 +7,8 @@ sources and published uniformly under the
 Creative Commons Attribution-Share Alike 3.0 license.
 
 See license.README for details.
- 
-(C) Neil Tallim, 2009
+
+(C) Neil Tallim, 2009-2026
 */
 
 //This function causes a word to open in its own window.
@@ -20,4 +20,3 @@ function popUpWord(word, dialect){
 	);
 	popup_window.focus();
 }
-

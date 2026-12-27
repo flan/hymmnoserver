@@ -17,8 +17,8 @@ sources and published uniformly under the
 Creative Commons Attribution-Share Alike 3.0 license.
 
 See license.README for details.
- 
-(C) Neil Tallim, 2009-2021
+
+(C) Neil Tallim, 2009-2026
 */?>
 
 <?php include 'common/constants.php'; ?>
@@ -46,19 +46,19 @@ See license.README for details.
                 exit();
             }
             $dialect = intval($dialect);
-            
+
             try {
                 require 'database/db.php';
             } catch (Exception $e) {
                 die('Failed to connect to database: '.htmlentities($e->getMessage()));
             }
-            
+
             //Read the requested word from the database.
-            $stmt = $db->prepare('SELECT word, meaning, japanese, kana, dialect, romaji, description, class FROM hymmnos WHERE word = :word AND dialect = :dialect LIMIT 1');
+            $stmt = $db->prepare('SELECT word, meaning, japanese, kana, dialect, romaji, ipa, description, class FROM hymmnos WHERE word = :word AND dialect = :dialect LIMIT 1');
             $stmt->bindValue(':word', $word, SQLITE3_TEXT);
             $stmt->bindValue(':dialect', $dialect, SQLITE3_INTEGER);
             $stmt_result = $stmt->execute();
-            
+
             $matched = $stmt_result->numColumns() && $stmt_result->columnType(0) != SQLITE3_NULL;
             if($matched){
                 $stmt_result_row = $stmt_result->fetchArray(SQLITE3_ASSOC);
@@ -68,6 +68,7 @@ See license.README for details.
                 $kana = $stmt_result_row['kana'];
                 $dialect = $stmt_result_row['dialect'];
                 $romaji = $stmt_result_row['romaji'];
+                $ipa = $stmt_result_row['ipa'];
                 $notes = $stmt_result_row['description'];
                 $class = $stmt_result_row['class'];
             }
@@ -75,32 +76,32 @@ See license.README for details.
             if(!$matched) {
                 die('Unknown word specified');
             }
-            
-            
+
+
             //Read all related words from the database.
             $stmt = $db->prepare('SELECT destination, destination_dialect FROM hymmnos_mapping WHERE source = :source AND source_dialect = :source_dialect ORDER BY destination ASC, destination_dialect ASC');
             $stmt->bindValue(':source', $word, SQLITE3_TEXT);
             $stmt->bindValue(':source_dialect', $dialect, SQLITE3_INTEGER);
             $stmt_result = $stmt->execute();
-            
+
             $links = array();
             while(true){
                 $stmt_result_row = $stmt_result->fetchArray(SQLITE3_ASSOC);
                 if($stmt_result_row == false){
                     break;
                 }
-                
+
                 $links[] = array($stmt_result_row['destination'], $stmt_result_row['destination_dialect']);
             }
             $stmt->close();
-            
+
             $db->close();
-            
+
             include 'common/word.php';
-            renderWord($word, $class, $meaning, $romaji, $japanese, $kana, $dialect, $notes, $links);
-            
+            renderWord($word, $class, $meaning, $romaji, $japanese, $kana, $ipa, $dialect, $notes, $links);
+
             $footer_word = true;
             include 'common/footer.xml';
-        ?> 
+        ?>
     </body>
 </html>

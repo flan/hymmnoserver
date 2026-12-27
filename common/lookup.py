@@ -6,19 +6,19 @@ Purpose
 =======
  Reads words from the database, applying class-inference and
  structure-processing as required.
- 
+
 Legal
 =====
  All code, unless otherwise indicated, is original, and subject to the terms of
  the GNU GPLv3 or, at your option, any later version of the GPL.
- 
+
  All content is derived from public domain, promotional, or otherwise-compatible
  sources and published uniformly under the
  Creative Commons Attribution-Share Alike 3.0 license.
- 
+
  See license.README for details.
- 
- (C) Neil Tallim, 2009-2021
+
+ (C) Neil Tallim, 2009-2026
 """
 import re
 
@@ -74,7 +74,7 @@ DIALECT = {
 
 def initialiseEmotionVerbRegexps(db_con):
     global EMOTION_VERB_REGEXPS
-    
+
     if not EMOTION_VERB_REGEXPS:
         emotion_verbs = _getEmotionVerbs(db_con)
         EMOTION_VERB_REGEXPS = tuple([(
@@ -84,7 +84,7 @@ def initialiseEmotionVerbRegexps(db_con):
             ev,
             d,
         ) for (ev, d) in emotion_verbs])
-        
+
 def readWord(word, words, db_con):
     """
     [word, meaning, kana, class, dialect, decorations, syllables]
@@ -97,13 +97,13 @@ def readWord(word, words, db_con):
         except:
             pass
         word = word[:position]
-        
+
     if words:
         w = words.get(word.lower())
         if w:
             return tuple([list(elements) for elements in w if not dialect or elements[4] == dialect])
     return _queryEmotionVerb(word, dialect, db_con) or _queryWord(word, dialect, db_con)
-    
+
 def readWords(words, db_con):
     """
     {word.lower(): [word, meaning, kana, class, dialect, decorations, syllables]}
@@ -119,7 +119,7 @@ def readWords(words, db_con):
     )
     records = cursor.fetchall()
     cursor.close()
-    
+
     r_words = {}
     for (word, meaning, kana, syntax_class, dialect, syllables) in records:
         l_word = word.lower()
@@ -128,40 +128,40 @@ def readWords(words, db_con):
             w = []
             r_words[l_word] = w
         w.append([word, meaning, kana, syntax_class, dialect, None, syllables.split('/')])
-        
+
     for word in r_words:
         r_words[word] = tuple(r_words[word])
     return r_words
-    
+
 def _getEmotionVerbs(db_con):
     cursor = db_con.cursor()
     cursor.execute("SELECT word, dialect FROM hymmnos WHERE class = 1")
     emotion_verbs = cursor.fetchall()
     cursor.close()
-    
+
     return emotion_verbs
-    
+
 def _readWord(word, dialect, db_con):
     limiter = "ORDER BY dialect ASC"
     if dialect:
         limiter = "AND dialect = {dialect}".format(
             dialect=dialect,
         )
-        
+
     cursor = db_con.cursor()
     cursor.execute("SELECT word, meaning, kana, class, dialect, syllables FROM hymmnos WHERE word = ? " + limiter, (word,))
     records = cursor.fetchall()
     cursor.close()
-    
+
     if records:
         return tuple([[word, meaning, kana, syntax_class, dialect, None, syllables.split('/')] for (word, meaning, kana, syntax_class, dialect, syllables) in records])
     return ([word, None, None, 0, 0, None, [word.lower()]],)
-    
+
 def _queryEmotionVerb(word, dialect, db_con):
     for (ev_re, ev, d) in EMOTION_VERB_REGEXPS:
         if dialect and not d == dialect: #Support filtering.
             continue
-            
+
         match = ev_re.match(word)
         if match:
             record = _queryWord(ev, d, db_con)
@@ -172,10 +172,10 @@ def _queryEmotionVerb(word, dialect, db_con):
                 else:
                     decorations.append('.')
             decorations.append(match.groups()[-1])
-            
+
             return record
     return None
-    
+
 def _queryWord(word, dialect, db_con):
     match = WORD_STRUCTURE_REGEXP.match(word)
     records = _readWord(match.group(2), dialect, db_con)
@@ -185,4 +185,3 @@ def _queryWord(word, dialect, db_con):
             record[5] = [match.group(1), match.group(3)]
             valid = True
     return records
-    

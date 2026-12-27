@@ -11,8 +11,8 @@ sources and published uniformly under the
 Creative Commons Attribution-Share Alike 3.0 license.
 
 See license.README for details.
- 
-(C) Neil Tallim, 2009
+
+(C) Neil Tallim, 2009-2026
 */?>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -85,7 +85,7 @@ See license.README for details.
 				</ul>
 				<br/>
 				<ul class="basic-inline">
-					<li><a href="http://conlang.wikia.com/wiki/Conlang:Hymmnos">Hymmnos Conlang article on Wikia</a></li>
+					<li><a href="https://exapico.wiki.gg/wiki/Hymmnos_Language">Hymmnos Language article on the EXA_PICO Universe Wiki.</a></li>
 				</ul>
 			</div>
 			<br/>
@@ -97,23 +97,11 @@ See license.README for details.
 				</ul>
 				<br/>
 				<ul class="basic-inline">
-					<li><a href="http://artonelico.wikia.com/wiki/The_Ar_Tonelico_Wiki">Platina, Ar Tonelico on Wikia</a></li>
-				</ul>
-			</div>
-			<br/>
-			<div style="padding-left: 10px;">
-				<div class="subsection-title text-title-small">General</div>
-				<ul class="basic-inline">
-					<li>
-					    maverynthia
-					    <ul>
-                            <li>Update-notification</li>
-					    </ul>
-				    </li>
+					<li><a href="http://exapico.wiki.gg/">Platina, EXA_PICO Universe Wiki</a></li>
 				</ul>
 			</div>
 			<br/>
 		</div>
-		<?php include 'common/footer.xml'; ?> 
+		<?php include 'common/footer.xml'; ?>
 	</body>
 </html>
