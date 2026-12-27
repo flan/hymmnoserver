@@ -260,7 +260,7 @@ else:
 
     try:
         db_con.close()
-    except:
+    except Exception:
         pass
 
 print("""

@@ -47,17 +47,19 @@ try:
                 "(source, destination, source_dialect, destination_dialect)",
                 "VALUES (?, ?, ?, ?)",
             )),
-            (word_1, word_2, dialect_1, dialect_2,),
-            (word_2, word_1, dialect_2, dialect_1,),
+            (
+                (word_1, word_2, dialect_1, dialect_2,),
+                (word_2, word_1, dialect_2, dialect_1,),
+            ),
         )
         db_con.commit()
         print()
 finally:
     try:
         cursor.close()
-    except:
+    except Exception:
         pass
     try:
         db_con.close()
-    except:
+    except Exception:
         pass

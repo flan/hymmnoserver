@@ -42,6 +42,9 @@ try:
         print("Kana form:")
         kana = input()
 
+        print("IPA:")
+        ipa = input()
+
         print("Syllables in lower-case, separated by spaces (; for E.V.):")
         syllables = None
         while True:
@@ -106,17 +109,17 @@ try:
 
         cursor.execute(' '.join((
             "INSERT INTO hymmnos",
-            "(word, meaning, japanese, dialect, kana, romaji, description, class, syllables)",
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        )), (word, meaning, japanese, dialect, kana, romaji, description, syntax, syllables,))
+            "(word, meaning, japanese, dialect, kana, romaji, ipa, description, class, syllables)",
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        )), (word, meaning, japanese, dialect, kana, romaji, ipa, description, syntax, syllables,))
         db_con.commit()
-        print
+        print()
 finally:
     try:
         cursor.close()
-    except:
+    except Exception:
         pass
     try:
         db_con.close()
-    except:
+    except Exception:
         pass

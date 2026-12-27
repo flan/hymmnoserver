@@ -99,7 +99,7 @@ See license.README for details.
                     try {
                         require 'database/db.php';
                     } catch (Exception $e) {
-                        die('Failed to connect to database: '.htmlentities($e->getMessage()));
+                        die('Failed to connect to database. Please try again later or let someone know.');
                     }
 
                     if($page != '0'){//0 means all non-alpha-started entries.
@@ -110,7 +110,7 @@ See license.README for details.
                             $stmt->bindValue(':letter', $page.'%', SQLITE3_TEXT);
                         }
                     }else{//Get all non-alpha-started entries.
-                        $stmt = $db->prepare("SELECT word, meaning, kana, ipa, dialect, class FROM hymmnos WHERE word RLIKE '^[^[:alpha:]].*'");
+                        $stmt = $db->prepare("SELECT word, meaning, kana, ipa, dialect, class FROM hymmnos WHERE word GLOB '[^a-zA-Z]*'");
                     }
                     $stmt_result = $stmt->execute();
 

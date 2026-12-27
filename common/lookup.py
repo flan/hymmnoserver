@@ -94,7 +94,7 @@ def readWord(word, words, db_con):
     if position > -1:
         try:
             dialect = int(word[position + 1:])
-        except:
+        except Exception:
             pass
         word = word[:position]
 
